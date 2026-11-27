@@ -147,6 +147,66 @@ hashtags rules and the YouTube daily cap.
   (`scripts/folder_custom.py` + a plan JSON); `assign` never picks it.
   Posting: `scripts/channel_post.py --platform all` (TikTok Studio, Meta
   Business Suite, YouTube Studio through the project Edge on 9223).
+- **Camera and framing (2026-11-23, the operator: "images jump back and
+  forth"; punch zoomed 12-42% in 0.2 s).** A shot's motion is planned once
+  (`video/camera.py: plan_move`) and every frame is a point on that path
+  (`camera.at`): ease-in-out from a start framing to an end framing, travel
+  capped per second of shot (`ZOOM_RATE`, `PAN_RATE`, `DRIFT_RATE`),
+  `punch` = 5-11% landed in 0.6 s, `shake` = a smooth decaying oscillation
+  (two sines, phases fixed per shot, <= 1.5% of the frame, settled within a
+  second) -- never a new random offset per frame. Framings come from what
+  is drawn (`video/framing.py`): faces (`models/anime_face_v1.4_s.onnx`,
+  deepghs/anime_face_detection, MIT, onnxruntime), speech bubbles
+  (`vision.bubbles`) and the ink's centre; `framing.window` places a frame
+  so it keeps faces whole and does not cut a balloon, a push-in ends on the
+  main face, and the channel recipes' re-cut details are each panel and a
+  close framing per face inside its own panel (`folder._detail_crops`, no
+  longer fixed halves across gutters). Results cached in
+  `workspace/_cache/video_subjects/`. Tests: `tests/test_video.py`
+  (per-frame limits, a path rather than jitter, faces never cut).
+  Research and phases: `docs/research/video-motion-music-2026-11-23.md`.
+- **Editing decisions (2026-11-23, `video/edit.py`).** The track's shape
+  (`music.structure`: bar starts, beat strength, sections with their energy)
+  sets the cuts: on beats, on bar starts for shots of a bar or more, a cut at
+  every section change; a fast recipe cuts twice as fast in a loud section
+  but holds a full bar at each phrase start (every 4 bars), a slow one holds
+  longer in a quiet section. Each shot's motion comes from what it shows
+  (`edit.content_of`: close face, group, tall, wide, action, scene) and the
+  music at that moment (`edit.choose_motion`, within the recipe's or style's
+  motions, never three alike in a row); a showy transition marks a section
+  change or a strong beat, plain cuts elsewhere. The chapter route
+  (`gate.render`) applies the same choice to every shot whose motion the
+  plan leaves to the style; a motion the plan names is kept.
+- **Music by mood (2026-11-23, `video/mood.py`).** Every video has a mood
+  (each channel recipe names one; a folder's occasion -- halloween,
+  valentine, meme ... -- overrides), every track a mood profile (its tags,
+  plus a CLAP audio reading that decides only for untagged tracks) and an
+  arousal measured from the audio (`scripts/music_moods.py`,
+  `assets/music/.analysis/moods.json`; re-run it after adding tracks). A
+  track must fit (`mood.COMPAT`: a sad video never takes a happy, cute,
+  funny or energetic track; arousal outside the mood's range is refused)
+  before variety counts: `mood.pick` spreads use only among the tracks
+  within 0.12 of the best fit. A track's **live trend score** is a bonus on
+  the fit: `python scripts/music_trends.py all` (run it every week or two,
+  before a video batch) reads the comic / BL edit tags and channels on
+  TikTok through the project Edge (a growing ledger of posts, their sounds,
+  plays and dates; recent use weighs most), each library sound's TikTok
+  video count (and its growth since the last run), and the YouTube Music
+  charts (VN, KR, US, JP, global) and view counts, into
+  `assets/music/.analysis/trends.json`. Sounds the edits use that the
+  library lacks are listed in `workspace/_logs/music_candidates.md`; their
+  audio is kept during the run, and `music_trends.py add MUSIC_ID --moods
+  sad,emotional` registers one (then `music_moods.py --only <id>`). For the
+  chapter route, `comic video music --mood sad` lists what fits, best first.
+- **Sung songs before instrumentals** (the operator, 2026-11-26: "why is it
+  all instrumental?"). Piano and phonk pieces carry clean single-mood tags,
+  so they topped every sad / romantic / energetic ranking. `mood.pick` now
+  takes a sung song over an instrumental that fits as well, and uses an
+  instrumental only when no sung song fits. A track is instrumental when
+  `library.yaml` tags it `instrumental`; `python scripts/music_vocals.py`
+  reads singing with an AudioSet model (instrumentals 0.00-0.01, sung pop
+  0.02+) to find them -- check borderline ones by ear. Tag `pop` maps to
+  happy, so a sad pop song needs `melancholic` and no `pop`.
 - FFmpeg comes from winget (per-user, found even before PATH refreshes);
   frames are drawn in Python and encoded by Intel Quick Sync (`h264_qsv`),
   x264 as fallback. A 33 s video renders in about two minutes.

@@ -1,0 +1,20 @@
+{
+ "origin": "Kimigazer ch.1 p004_r09",
+ "box": {
+  "x1": 72,
+  "y1": 72,
+  "x2": 313,
+  "y2": 206
+ },
+ "options": {
+  "ink_rule": "auto",
+  "by_colour": false,
+  "angle": null,
+  "grow": 6,
+  "whole": false,
+  "halo": 6,
+  "ink_only": false,
+  "area": false
+ },
+ "outline": null
+}

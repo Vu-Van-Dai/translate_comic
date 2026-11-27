@@ -1,0 +1,20 @@
+{
+ "origin": "Xiao Gou Diu Le Hun ch.25 p020_r01",
+ "box": {
+  "x1": 72,
+  "y1": 72,
+  "x2": 432,
+  "y2": 742
+ },
+ "options": {
+  "ink_rule": "auto",
+  "by_colour": true,
+  "angle": null,
+  "grow": 6,
+  "whole": false,
+  "halo": 6,
+  "ink_only": false,
+  "area": false
+ },
+ "outline": null
+}

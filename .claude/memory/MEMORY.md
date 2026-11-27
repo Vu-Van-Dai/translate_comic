@@ -1,8 +1,11 @@
-- [**RESUME 2026-11-16 -- ON "continue" READ THIS FIRST**](resume-2026-11-16.md) — 11-16: Kawaii ch.4 p1-6 in review; GPT+AgentRouter lanes on Destined 44-58 + XG 22; builder/clean OFF
+- [**RESUME 2026-11-24 -- ON "continue" READ THIS FIRST**](resume-2026-11-24.md) — 11-24: Drive series moved to library/Đã đưa drive; PSD review smallest-first, Ku Ku ch.1.1 open
+- [Resume 2026-11-16 (superseded by 2026-11-24)](resume-2026-11-16.md) — 11-16: Kawaii ch.4 p1-6 in review; GPT+AgentRouter lanes on Destined 44-58 + XG 22; builder/clean OFF
 - [Resume 2026-11-15 (superseded by 2026-11-16)](resume-2026-11-15.md) — paused 17:07 11-15: Kawaii ch.3 p20-36 reviewed, p1-19 reopened; Kawaii 1-2 published+cleaned; translation Destined 37-67 left; builder OFF; videos done (41)
 - [Resume 2026-11-14 (superseded by 2026-11-15)](resume-2026-11-14.md) — 11-14 evening: E: was full -> library+videos moved to D:/project tranlate (junctions); builder OFF until user says; translation stopped (GPT limit): XG 21-25, Destined 26-74 left
 - [Chapter done -> cleanup](chapter-done-cleanup.md) — after the user finishes a chapter review: publish WebP, then finish_chapter.py deletes its workspace images/PSDs + raw (Mi Imitador style)
 - [Text follows bubble contour](text-follows-bubble-contour.md) — 2026-11-15: dialogue stacks take the bubble's shape (short-long-short); built into fit._contour_wraps, PSDs built after 11-15
+- [Video motion + music upgrade](video-motion-music-upgrade.md) — 2026-11-23: video camera/framing, edit rhythm, mood music -- all 3 phases done; samples await user verdict
+- [SFX + typography upgrade](sfx-typography-upgrade.md) — 2026-11-19: all 6 phases done; run scripts/sfx_bench.py after SFX code changes; open items listed
 - [Video picks 2026-11-14](video-picks-2026-11-14.md) — I choose images + captions per video, user does templates; counts per series; video_pick.py; Kawaii pilot done
 - [Resume 2026-11-13b (superseded by 2026-11-14)](resume-2026-11-13b.md) — 11-13 evening history: JJ 5/5.5 re-box, cover fix, GPT-limit sleepers
 - [Resume 2026-11-13 (superseded by 13b)](resume-2026-11-13.md) — morning 11-13 + mark-erase fix history

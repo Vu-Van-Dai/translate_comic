@@ -112,14 +112,30 @@ def styles_cmd() -> None:
 
 
 @video_app.command("music")
-def music_cmd() -> None:
-    """List the music library with tempo and moods."""
+def music_cmd(
+    mood: str = typer.Option(None, "--mood", help="list only tracks that fit this mood, best first "
+                             "(sad, emotional, romantic, cute, happy, energetic, tense, funny, chill)"),
+) -> None:
+    """List the music library with tempo and moods; --mood ranks what fits a video's mood."""
     setup_console()
+    from comic.video import mood as mood_lib
     from comic.video.music import analyse, library
 
-    for t in library().values():
+    tracks = [t for t in library().values()]
+    if mood:
+        if mood not in mood_lib.MOODS:
+            console.print(f"[err]x[/err] unknown mood {mood!r}: {', '.join(mood_lib.MOODS)}")
+            raise typer.Exit(2)
+        tracks = sorted((t for t in tracks if t.path.exists() and mood_lib.fit(t, mood) > 0),
+                        key=lambda t: -mood_lib.fit(t, mood))
+    for t in tracks:
         if not t.path.exists():
             console.print(f"[warn]![/warn] {t.id}: file missing")
             continue
         a = analyse(t)
-        console.print(f"{t.id:32s} {a['duration']:6.1f}s {a['bpm']:6.1f} bpm  {', '.join(t.moods)}  [{t.license}]")
+        m = mood_lib.measured().get(t.id) or {}
+        prof = mood_lib.profile(t)
+        main = max(prof, key=prof.get) if any(prof.values()) else "-"
+        extra = f" fit {mood_lib.fit(t, mood):.2f}" if mood else ""
+        console.print(f"{t.id:32s} {a['duration']:6.1f}s {a['bpm']:6.1f} bpm  {main:9s} "
+                      f"arousal {m.get('arousal', float('nan')):.2f}{extra}  {', '.join(t.moods)}")

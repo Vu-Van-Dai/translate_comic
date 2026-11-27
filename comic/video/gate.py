@@ -301,6 +301,46 @@ def apply_style(plan: VideoPlan, style) -> VideoPlan:
     return plan.model_copy(update={"shots": shots})
 
 
+def _motions_by_content(plan: VideoPlan, asked: list[set], index, style, track) -> VideoPlan:
+    """Shots whose motion the plan left to the style move by what they show and
+    by the music at that point (``video/edit.py``, 2026-11-23), within the
+    style's motions -- instead of the style's list in order. A motion the
+    plan names is kept."""
+    from comic.video import edit
+    from comic.video.music import section_at
+    from comic.video.schemas import Motion
+
+    if all("motion" in a for a in asked):
+        return plan
+    sections, beats, strength = [], [], []
+    if track is not None:
+        struct = music_lib.structure(track)
+        sections, strength = struct.get("sections") or [], struct.get("beat_strength") or []
+        beats = music_lib.analyse(track).get("beats") or []
+    allowed = [Motion(m) for m in style.motions]
+    t = plan.music.start if plan.music else 0.0
+    recent, shots = [], []
+    for shot, given in zip(plan.shots, asked):
+        if "motion" not in given:
+            try:
+                info, panel = index.find(shot.panel, shot.chapter)
+                c = shot.crop
+                box = (c.x1, c.y1, c.x2, c.y2) if c else (panel["x1"], panel["y1"], panel["x2"], panel["y2"])
+                content = edit.content_of(Path(info["source"]), box)
+                _i, energy = section_at(sections, t)
+                hit = 0.5
+                if beats and strength:
+                    k = min(range(len(beats)), key=lambda q: abs(beats[q] - t))
+                    hit = strength[k] if abs(beats[k] - t) < 0.15 else 0.3
+                shot = shot.model_copy(update={"motion": edit.choose_motion(content, allowed, energy, hit, recent)})
+            except Exception:  # noqa: BLE001 - keep the style's choice
+                pass
+        recent.append(shot.motion)
+        shots.append(shot)
+        t += shot.seconds
+    return plan.model_copy(update={"shots": shots})
+
+
 def render(paths: ChapterPaths, plan: VideoPlan, log=print, name: str | None = None) -> dict:
     """Render the plan: both MP4s, cover, caption, music cue, QA sheet."""
     from comic.video.render import Timeline, encode, mux, prepare
@@ -308,9 +348,11 @@ def render(paths: ChapterPaths, plan: VideoPlan, log=print, name: str | None = N
     vp = VideoPaths(paths, name)
     index = PanelIndex(paths)
     style = styles()[plan.style]
+    asked = [set(s.model_fields_set) for s in plan.shots]
     plan = apply_style(plan, style)
     lib = music_lib.library()
     track = lib.get(plan.music.track) if plan.music else None
+    plan = _motions_by_content(plan, asked, index, style, track)
     durations = [s.seconds for s in plan.shots]
     beats_video: list[float] = []
     bpm = None

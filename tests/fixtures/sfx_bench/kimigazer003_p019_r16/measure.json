@@ -1,0 +1,20 @@
+{
+ "origin": "Kimigazer ch.3 p019_r16",
+ "box": {
+  "x1": 72,
+  "y1": 72,
+  "x2": 192,
+  "y2": 148
+ },
+ "options": {
+  "ink_rule": "auto",
+  "by_colour": false,
+  "angle": null,
+  "grow": 6,
+  "whole": false,
+  "halo": 6,
+  "ink_only": false,
+  "area": false
+ },
+ "outline": null
+}

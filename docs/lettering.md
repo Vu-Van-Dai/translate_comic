@@ -45,6 +45,10 @@ mood or a format the set cannot.
 | Real screaming, shout balloons | a beefier, "shouty" companion face, used with restraint | a voice |
 | Whisper | same face at ~75% in a roomy balloon ("small text / big balloon", p. 126) | a voice with `size_scale` |
 | Notes, journals, phone messages | a handwritten or sans face (pp. 153-155) | a voice |
+| Speech on the art, outside any balloon | the dialogue face with an outline | voice `offpanel` |
+| Screaming, a wordless howl | a raw, rough face (Road Rage), outlined | voice `scream` |
+| Memories, dreams, flashback lines | a soft italic hand (Sriracha), sentence case | voice `flashback` |
+| Translated in-world text (signs, labels, posters) | condensed caps (Vina Sans) | voice `sign` |
 
 - **All caps** is the comic convention (p. 66); set `uppercase: true`.
   **But case belongs to the voice**: Vietnamese groups set the soft cloud
@@ -56,7 +60,8 @@ mood or a format the set cannot.
   alphabet; pick what reads well in Vietnamese, not what looks like the source.
 - **Fit the face to the delivery, sparingly** (editmanga; the operator).
   Ordinary speech takes its kind's face. A `voice` -- `cheerful`, `excited`,
-  `angry`, `menacing`, `hesitant`, `soft`, `whisper`, `scrawl`, `phone`
+  `angry`, `menacing`, `hesitant`, `soft`, `whisper`, `scrawl`, `phone`,
+  and since 2026-11-19 the roles `offpanel`, `scream`, `flashback`, `sign`
   (`profiles/_presets/voices.yaml`, listed in `translate_context.md`) -- marks
   a real peak, and holds for the run of bubbles in that mood instead of
   switching per bubble. Aim for two or three faces a page: Super Lovers ch.1
@@ -145,6 +150,23 @@ a bubble's outline was the first complaint from a reader.
   wide (p. 170).
 - An SFX crossing inked lines needs an outline (offset path, p. 173); match
   the original's fill, outline and angle (`docs/photoshop.md`, "Sound effects").
+- **The face follows the sound** (2026-11-19): `sounds:` in the shared
+  library maps each kind of sound to a face -- `impact` Potta One, `explosion`
+  Protest Strike, `rumble` Protest Riot, `slash` Mansalva, `motion` Road Rage,
+  `small` Itim, `long` Rowdies Bold, `pop` Coiny, `soft` Fuzzy Bubbles (as
+  written), `glow` Pangolin (as written), `heavy` Dela Gothic One. An SFX
+  answer may name `sound:`; otherwise `sfx_sound.pick` reads it from the
+  Vietnamese word (RẦM impact, ĐÙNG explosion, XOẸT slash, VÚT motion, CỘC
+  small, AAAA long, a lower-case word soft); an unknown word keeps the
+  series' default SFX face, and `sound: none` forces it. An item's own
+  `font:` always wins. A series overrides one sound in its own fonts.yaml.
+- **Adding a face**: `python scripts/fetch_fonts.py "<Google Fonts family>"`
+  (OFL, Vietnamese subset only; licence saved in `assets/fonts/licenses/`),
+  then `coverage.check_font` + `tone_defects`, then **read a rendered
+  Vietnamese specimen** -- three that passed the checks were still rejected
+  by eye on 2026-11-19: Cherry Bomb One set the dot of ẹ/ậ above the letter,
+  Kablammo's accents float, and the variable faces' default weight was too
+  thin (the pale-ink problem). Then `comic ps fonts` and restart Photoshop.
 
 ## 9. Case guideline (from Vietnamese groups, studied 2026-10-08)
 

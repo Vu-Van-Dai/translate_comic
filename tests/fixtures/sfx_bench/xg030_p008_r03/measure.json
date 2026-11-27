@@ -1,0 +1,20 @@
+{
+ "origin": "Xiao Gou Diu Le Hun ch.30 p008_r03",
+ "box": {
+  "x1": 72,
+  "y1": 72,
+  "x2": 243,
+  "y2": 137
+ },
+ "options": {
+  "ink_rule": "auto",
+  "by_colour": true,
+  "angle": null,
+  "grow": 6,
+  "whole": false,
+  "halo": 6,
+  "ink_only": false,
+  "area": false
+ },
+ "outline": null
+}

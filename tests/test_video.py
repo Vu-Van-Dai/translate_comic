@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import math
+
 import numpy as np
 import pytest
 from PIL import Image
@@ -12,8 +14,8 @@ from pydantic import ValidationError
 from comic.paths import ChapterPaths
 from comic.video.music import snap_cuts
 from comic.video.panels import page_panels, reading_order
-from comic.video.render import Timeline, camera, prepare, text_layer, wrap, _font
-from comic.video.schemas import HEIGHT, WIDTH, Motion, Shot, TextRole, VideoPlan
+from comic.video.render import Timeline, prepare, text_layer, wrap, _font
+from comic.video.schemas import FPS, HEIGHT, WIDTH, Motion, Shot, TextRole, VideoPlan
 from comic.video.source import ArtSource, ForbiddenSource, art_file, check_allowed
 from comic.video.styles import styles
 
@@ -174,14 +176,65 @@ def test_snap_never_collapses_a_shot():
     assert snap_cuts([2.0, 0.4, 3.0], [2.3], start=0.0) == [2.0, 0.4, 3.0]
 
 
-def test_camera_moves_and_settles():
-    assert camera(Motion.STATIC, 1, 1.0, 3.0, 0) == (1.0, 0.0, 0.0)
-    z0, _, _ = camera(Motion.ZOOM_IN, 0.5, 0.0, 3.0, 0)
-    z1, _, _ = camera(Motion.ZOOM_IN, 0.5, 3.0, 3.0, 0)
-    assert z0 == pytest.approx(1.0) and z1 > 1.05
-    _, x0, _ = camera(Motion.PAN_RIGHT, 0.5, 0.0, 3.0, 0)
-    _, x1, _ = camera(Motion.PAN_RIGHT, 0.5, 3.0, 3.0, 0)
-    assert x0 == pytest.approx(1.0) and x1 == pytest.approx(-1.0)
+def _path(motion, strength=0.5, seconds=3.0, size=(1200, 2400), view=(1080, 1920), subjects=None, contain=False):
+    from comic.video.camera import at, plan_move
+
+    m = plan_move(motion, strength, seconds, size, view, subjects, seed=3, contain=contain)
+    return [at(m, n / FPS) for n in range(int(seconds * FPS) + 1)]
+
+
+@pytest.mark.parametrize("motion", list(Motion))
+@pytest.mark.parametrize("strength", [0.0, 0.5, 1.0])
+def test_every_motion_moves_smoothly_and_within_its_speed_limits(motion, strength):
+    """No frame jumps: the operator saw shake redraw a random offset each frame
+    and punch zoom 12-42% in 0.2 s (2026-11-23)."""
+    for seconds in (0.8, 3.0):
+        path = _path(motion, strength, seconds)
+        zooms = [z for z, *_ in path]
+        assert max(zooms) <= 1.20 and min(zooms) >= 1.0 - 1e-9
+        for (z0, x0, y0, sx0, sy0), (z1, x1, y1, sx1, sy1) in zip(path, path[1:]):
+            assert abs(z1 / z0 - 1) <= 0.012                         # <= 1.2% zoom per frame
+            assert math.hypot(x1 - x0, y1 - y0) <= 0.012 * 1920       # travel per frame
+            assert math.hypot(sx1 - sx0, sy1 - sy0) <= 0.015          # shake per frame, share of view
+        assert max(abs(sx) for *_, sx, _ in path) <= 0.025
+        # A path, not jitter: random offsets change direction every frame
+        # (acceleration ~2x velocity); a smooth oscillation turns gradually.
+        xs = np.array([sx for *_, sx, _ in path])
+        v, acc = np.abs(np.diff(xs)).sum(), np.abs(np.diff(xs, 2)).sum()
+        assert acc <= 0.8 * v + 1e-9
+
+
+def test_punch_is_gentle_and_shake_settles():
+    from comic.video.camera import PUNCH_SECONDS
+
+    path = _path(Motion.PUNCH, 1.0, 3.0)
+    landed = path[int(PUNCH_SECONDS * FPS)][0]
+    assert 1.05 <= landed <= 1.12                                     # was up to 1.42 in 0.2 s
+    shake = _path(Motion.SHAKE, 1.0, 3.0)
+    assert max(abs(s[3]) for s in shake[-15:]) < 0.002                # settled by the end
+
+
+def test_a_push_in_ends_on_the_face_and_never_cuts_it():
+    from comic.video.camera import plan_move
+    from comic.video.framing import Box, Subjects
+
+    face = Box(800, 300, 1100, 600, 0.9)
+    s = Subjects((1200, 2400), faces=[face], mass=(600, 1200))
+    m = plan_move(Motion.ZOOM_IN, 0.6, 3.0, (1200, 2400), (1080, 1920), s)
+    w, h = 1080 / m.zoom1, 1920 / m.zoom1
+    x1, y1 = m.centre1[0] - w / 2, m.centre1[1] - h / 2
+    assert x1 <= face.x1 and y1 <= face.y1 and x1 + w >= face.x2 and y1 + h >= face.y2
+    assert m.centre0[1] < 1200                                        # the wide framing sits on the face's half
+
+
+def test_the_window_keeps_faces_whole_and_does_not_cut_a_balloon():
+    from comic.video.framing import Box, Subjects, window
+
+    s = Subjects((1000, 3000), faces=[Box(100, 2200, 400, 2500, 0.9)],
+                 bubbles=[Box(500, 1500, 900, 1800)], mass=(500, 1500))
+    x, y = window(s, 1000, 1200)
+    assert y <= 2200 and y + 1200 >= 2500                              # face inside
+    assert not (y < 1800 < y + 1200 and y > 1500)                      # balloon not cut across its top
 
 
 # -- frames -----------------------------------------------------------------
@@ -257,3 +310,158 @@ def test_named_videos_share_panels_but_not_gates(tmp_path):
     assert plain.panels == arc.panels
     assert arc.response("video_plan") != plain.response("video_plan")
     assert arc.final.name == "Arc_01-10" and plain.final.name == "Chapter_001"
+
+
+# -- editing decisions (comic/video/edit.py, 2026-11-23) ----------------------
+
+def _track(bpm=120.0, seconds=60.0, sections=((0, 20, 0.2), (20, 40, 0.8), (40, 60, 0.4))):
+    beat = 60.0 / bpm
+    beats = [round(i * beat, 3) for i in range(int(seconds / beat))]
+    info = {"duration": seconds, "bpm": bpm, "beats": beats, "energy": [0.1] * int(seconds)}
+    struct = {"bars": beats[::4], "beat_strength": [0.9 if i % 4 == 0 else 0.4 for i in range(len(beats))],
+              "sections": [list(s) for s in sections]}
+    return info, struct
+
+
+def test_cuts_land_on_beats_bars_and_every_section_change():
+    from comic.video.edit import cut_grid
+
+    info, struct = _track()
+    grid = cut_grid(info, struct, start=0.0, shots=100, beats_per_shot=4, target=60.0, fast=True)
+    cuts, t = [], 0.0
+    for secs, *_ in grid:
+        t += secs
+        cuts.append(round(t, 3))
+    beats = set(info["beats"])
+    assert all(c in beats for c in cuts)                                 # on the beat
+    assert 20.0 in cuts and 40.0 in cuts                                 # the picture changes with the music
+    quiet = [s for s, e, *_ in grid if e < 0.3]
+    loud = [s for s, e, *_ in grid if e >= 0.55]
+    assert np.median(quiet) > np.median(loud)                            # a fast recipe cuts faster when loud
+    assert max(loud) > min(loud)                                         # ... but breathes at phrase starts
+    assert all(secs <= 8.0 for secs, *_ in grid)
+    assert [c for *_, c in grid].count(True) == 2
+
+
+def test_motion_follows_the_picture_and_the_music_not_the_image_order():
+    from comic.video.edit import Content, choose_motion
+
+    allowed = [Motion.PUNCH, Motion.SHAKE, Motion.ZOOM_IN, Motion.DRIFT]
+    close = Content("close", faces=1, face_share=0.4)
+    assert choose_motion(close, allowed, energy=0.2, hit=0.3, recent=[]) is Motion.ZOOM_IN     # calm: slow push
+    assert choose_motion(close, allowed, energy=0.8, hit=0.9, recent=[]) is Motion.PUNCH       # loud hit: punch
+    tall = Content("tall", aspect=2.5)
+    assert choose_motion(tall, [Motion.PAN_DOWN, Motion.ZOOM_IN], 0.4, 0.4, []) is Motion.PAN_DOWN
+    # Never the recipe's forbidden motions, never three in a row.
+    assert choose_motion(close, [Motion.DRIFT, Motion.ZOOM_OUT], 0.8, 0.9, []) in (Motion.DRIFT, Motion.ZOOM_OUT)
+    third = choose_motion(close, allowed, 0.2, 0.3, [Motion.ZOOM_IN, Motion.ZOOM_IN])
+    assert third is not Motion.ZOOM_IN
+
+
+def test_showy_transitions_mark_section_changes_and_hits():
+    from comic.video.edit import choose_transition
+    from comic.video.schemas import Transition
+
+    allowed = [Transition.GLITCH, Transition.CUT, Transition.FLASH]
+    assert choose_transition(allowed, False, 0.9, 0) is Transition.CUT                 # first shot
+    assert choose_transition(allowed, True, 0.2, 3) is Transition.GLITCH              # section change
+    assert choose_transition(allowed, False, 0.2, 3) is Transition.CUT                # ordinary cut
+    assert choose_transition(allowed, False, 0.9, 3) in (Transition.GLITCH, Transition.FLASH)
+
+
+# -- music by mood (comic/video/mood.py, 2026-11-23) ---------------------------
+
+def _tracks():
+    from comic.video.music import Track
+
+    return {
+        "ballad": Track("ballad", "b.mp3", "Ballad", moods=["melancholic", "emotional", "us"]),
+        "party": Track("party", "p.mp3", "Party", moods=["upbeat", "energetic", "kpop"]),
+        "meme": Track("meme", "m.mp3", "Meme", moods=["comedy"]),
+        "love": Track("love", "l.mp3", "Love", moods=["romantic", "soft"]),
+        "unknown": Track("unknown", "u.mp3", "Unknown", moods=["kpop"]),   # a genre, no mood
+    }
+
+
+def test_a_sad_video_never_gets_a_cheerful_track(monkeypatch):
+    from comic.video import mood
+
+    monkeypatch.setattr(mood, "measured", lambda: {})
+    monkeypatch.setattr(mood, "use_scores", lambda: {})
+    monkeypatch.setattr(mood, "trends", lambda: {})
+    t = _tracks()
+    assert mood.fit(t["ballad"], "sad") > 0.8
+    assert mood.fit(t["party"], "sad") == 0 and mood.fit(t["meme"], "sad") == 0
+    assert mood.fit(t["ballad"], "funny") == 0 and mood.fit(t["meme"], "funny") == 1.0
+    assert mood.fit(t["unknown"], "sad") == 0          # no mood known, no fit
+
+
+def test_measured_energy_guards_and_clap_decides_untagged(monkeypatch):
+    from comic.video import mood
+
+    monkeypatch.setattr(mood, "use_scores", lambda: {})
+    monkeypatch.setattr(mood, "trends", lambda: {})
+    monkeypatch.setattr(mood, "measured", lambda: {
+        "love": {"arousal": 0.95, "clap": {}},                                  # tagged soft, measured loud
+        "unknown": {"arousal": 0.3, "clap": {"sad": 0.7, "emotional": 0.3}},
+    })
+    t = _tracks()
+    assert mood.fit(t["love"], "chill") == 0                                    # too loud for a chill video
+    assert mood.fit(t["unknown"], "sad") > 0.8
+
+
+def test_variety_only_among_tracks_that_fit(monkeypatch):
+    import random
+
+    from comic.video import mood
+
+    monkeypatch.setattr(mood, "measured", lambda: {})
+    monkeypatch.setattr(mood, "use_scores", lambda: {})
+    monkeypatch.setattr(mood, "trends", lambda: {})
+    tracks = list(_tracks().values())
+    uses = {"ballad": 5}                                                        # used a lot, still the only fit
+    assert mood.pick(tracks, "sad", uses, random.Random(1)).id == "ballad"
+    assert mood.video_mood(["sad"], Path("D:/x/halloween/Some")) == "tense"
+
+
+def test_a_track_comic_edits_use_now_wins_among_equal_fits(monkeypatch):
+    import random
+
+    from comic.video import mood
+    from comic.video.music import Track
+
+    monkeypatch.setattr(mood, "measured", lambda: {})
+    monkeypatch.setattr(mood, "use_scores", lambda: {})
+    monkeypatch.setattr(mood, "trends", lambda: {"hot": {"score": 0.9}, "cold": {"score": 0.05}})
+    hot, cold = Track("hot", "h.mp3", "Hot", moods=["melancholic"]), Track("cold", "c.mp3", "Cold", moods=["melancholic"])
+    assert mood.fit(hot, "sad") > mood.fit(cold, "sad")
+    assert mood.pick([cold, hot], "sad", {}, random.Random(0)).id == "hot"
+
+
+def test_a_sung_song_wins_over_an_equally_fitting_instrumental(monkeypatch):
+    import random
+
+    from comic.video import mood
+    from comic.video.music import Track
+
+    monkeypatch.setattr(mood, "measured", lambda: {})
+    monkeypatch.setattr(mood, "use_scores", lambda: {})
+    monkeypatch.setattr(mood, "trends", lambda: {"piano": {"score": 0.9}})
+    piano = Track("piano", "p.mp3", "Piano", moods=["melancholic", "instrumental"])
+    song = Track("song", "s.mp3", "Song", moods=["melancholic", "us"])
+    assert mood.fit(piano, "sad") > mood.fit(song, "sad")      # the piano fits better ...
+    for seed in range(5):                                       # ... the song still wins
+        assert mood.pick([piano, song], "sad", {}, random.Random(seed)).id == "song"
+    # Only instrumentals fit: one of them is still used.
+    assert mood.pick([piano], "sad", {}, random.Random(0)).id == "piano"
+
+
+def test_trend_titles_and_view_counts_parse():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("music_trends", Path(__file__).resolve().parents[1] / "scripts" / "music_trends.py")
+    mt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mt)
+    assert mt.norm("Dracula (with JENNIE)") == mt.norm("DRACULA") == "dracula"
+    assert mt.norm("Đẹp Nhất Là Em feat. X") == "dep nhat la em"
+    assert mt._views("2.3B") == 2_300_000_000 and mt._views("15K") == 15_000 and mt._views(None) is None

@@ -60,3 +60,40 @@ voices:
     font: BeVietnamPro-Regular.ttf
     uppercase: false
     use: "text messages, chat apps, screens and typed notes (plain sans, sentence case)"
+  # --- Roles added 2026-11-19 (the operator's typography list): a change of
+  # face, not only of size, for each kind of text the reader must tell apart.
+  offpanel:
+    stroke_em: 0.12
+    use: "speech floating on the art outside any balloon (needs an outline to read over the art)"
+  scream:
+    font: RoadRage-Regular.ttf
+    stroke_em: 0.08
+    use: "screaming, shrieking in pain or terror, a wordless howl (\"AAAAA!\") -- louder and rawer than angry"
+  flashback:
+    font: Sriracha-Regular.ttf
+    uppercase: false
+    use: "memories, dreams and voices from the past: flashback lines and narration (sentence case)"
+  sign:
+    font: VinaSans-Regular.ttf
+    uppercase: true
+    use: "in-world text that is translated: shop signs, labels, posters, a screen's headline (condensed caps)"
+
+# SFX sound types (2026-11-19): the face an SFX is set in follows the kind of
+# sound, not one face for every SFX. The SFX answer may name a `sound:`;
+# without one it is picked from the Vietnamese word (comic/photoshop/
+# sfx_sound.py). `uppercase: false` sets the word as written (soft sounds).
+# A series overrides one entry in its own fonts.yaml (`sounds:`). Every face
+# here passed the coverage and tone-mark checks and was read by eye on a
+# Vietnamese specimen (accents in place, no gaps after accented letters).
+sounds:
+  impact:    {font: PottaOne-Regular.ttf, use: "a blow, a hit, a slam (RẦM, BỐP, CHÁT, BỊCH)"}
+  explosion: {font: ProtestStrike-Regular.ttf, use: "a blast, thunder, a crash (ĐÙNG, BÙM, OÀNH)"}
+  rumble:    {font: ProtestRiot-Regular.ttf, use: "a long low roar or shaking (ẦM ẦM, RẦM RẦM, RUNG)"}
+  slash:     {font: Mansalva-Regular.ttf, use: "a cut, a stab, a rip (XOẸT, PHẬP, ROẸT)"}
+  motion:    {font: RoadRage-Regular.ttf, use: "fast movement, a whoosh, a dash (VÚT, VÈO, VỤT)"}
+  small:     {font: Itim-Regular.ttf, use: "small sharp sounds (CỘC, TÁCH, CẠCH, KÉT, TÍCH TẮC)"}
+  long:      {font: Rowdies-Bold.ttf, use: "a drawn-out sound or cry (AAAA, ỪỪỪ, Ê Ê Ê)"}
+  pop:       {font: Coiny-Regular.ttf, use: "cute, bouncy or comic sounds (BỤP, CHỤT, BOING)"}
+  soft:      {font: FuzzyBubbles-Bold.ttf, uppercase: false, use: "gentle or continuous quiet sounds (thình thịch, khúc khích, sột soạt)"}
+  glow:      {font: Pangolin-Regular.ttf, uppercase: false, use: "sparkle and shine (lấp lánh, long lanh)"}
+  heavy:     {font: DelaGothicOne-Regular.ttf, use: "a huge, weighty single sound (ẦM!, RUỲNH)"}

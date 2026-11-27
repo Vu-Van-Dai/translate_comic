@@ -181,6 +181,7 @@ comic exclude --series NAME -c N -p P --held --reason "..."   # hold one page (k
 comic block --series NAME -c N --reason "..."   # block one chapter; --release lifts it
 comic holds --series NAME            # blocked/partial chapters, held pages + reasons, what's next
 pytest                               # unit + fixture tests, no network
+python scripts/sfx_bench.py run      # score SFX reading on 41 labelled SFX (docs/photoshop.md)
 python scripts/ocr_bench.py --series NAME --chapter N   # score OCR vs verified text
 ```
 

@@ -90,7 +90,7 @@ def read_profile(path: Path, _seen: tuple[str, ...] = ()) -> dict:
 
     A series names a format preset (``preset: manhwa``), which may name the
     shared mood library (``preset: voices``). Later files win key by key;
-    ``styles`` and ``voices`` merge per entry, so a series overrides one
+    ``styles``, ``voices`` and ``sounds`` merge per entry, so a series overrides one
     voice without restating the rest. Presets live beside the series
     profiles, in ``profiles/_presets/``.
     """
@@ -112,7 +112,7 @@ def read_profile(path: Path, _seen: tuple[str, ...] = ()) -> dict:
         raise ValueError(f"{path.name}: no preset {name!r} at {base_path}")
     merged = read_profile(base_path, _seen + (name,))
     for key, value in raw.items():
-        if key in ("styles", "voices") and isinstance(value, dict):
+        if key in ("styles", "voices", "sounds") and isinstance(value, dict):
             merged[key] = {**(merged.get(key) or {}), **value}
         else:
             merged[key] = value
@@ -224,6 +224,19 @@ def voice_uses(path: Path) -> dict[str, str]:
         name: str((spec or {}).get("use", "")).strip()
         for name, spec in (raw.get("voices") or {}).items()
     }
+
+
+def sound_styles(path: Path) -> dict[str, dict]:
+    """The series' SFX sound types (``sounds:``): {name: {font, uppercase, use}}."""
+    raw = read_profile(path)
+    out = {}
+    for name, spec in (raw.get("sounds") or {}).items():
+        spec = dict(spec or {})
+        if "font" not in spec:
+            raise ValueError(f"{path.name}: sound {name!r} names no font")
+        out[name] = {"font": str(spec["font"]), "uppercase": bool(spec.get("uppercase", True)),
+                     "use": str(spec.get("use", "")).strip()}
+    return out
 
 
 def style_for(kind: TextKind | str, styles: dict[TextKind, Style] | None = None) -> Style:

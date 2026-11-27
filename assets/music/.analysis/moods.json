@@ -1,0 +1,4142 @@
+{
+"gymnopedie_no_1": {
+"clap": {
+"sad": 0.985,
+"emotional": 0.004,
+"romantic": 0.011,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.047349197860962575,
+"onsets": 0.9834838847613447,
+"bpm": 76.0,
+"centroid": 493.6116061983962
+},
+"arousal": 0.033
+},
+"sad_trio": {
+"clap": {
+"sad": 0.7,
+"emotional": 0.023,
+"romantic": 0.277,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.006207968127490039,
+"onsets": 1.319764668468755,
+"bpm": 143.6,
+"centroid": 914.9246517089464
+},
+"arousal": 0.157
+},
+"at_rest": {
+"clap": {
+"sad": 0.486,
+"emotional": 0.372,
+"romantic": 0.141,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.022916990291262138,
+"onsets": 0.9149440867502542,
+"bpm": 112.3,
+"centroid": 699.3591469059701
+},
+"arousal": 0.076
+},
+"bittersweet": {
+"clap": {
+"sad": 0.318,
+"emotional": 0.078,
+"romantic": 0.599,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.005
+},
+"features": {
+"rms": 0.07967970297029704,
+"onsets": 0.5245966544590716,
+"bpm": 143.6,
+"centroid": 490.00451175617275
+},
+"arousal": 0.159
+},
+"long_note_four": {
+"clap": {
+"sad": 0.968,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.031,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.022097333333333333,
+"onsets": 0.05666100056661001,
+"bpm": 129.2,
+"centroid": 434.09705264762533
+},
+"arousal": 0.092
+},
+"heartwarming": {
+"clap": {
+"sad": 0.015,
+"emotional": 0.01,
+"romantic": 0.957,
+"cute": 0.0,
+"happy": 0.005,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.013,
+"chill": 0.0
+},
+"features": {
+"rms": 0.05953194444444444,
+"onsets": 2.3188003332407665,
+"bpm": 161.5,
+"centroid": 694.5521142896507
+},
+"arousal": 0.218
+},
+"dreamer": {
+"clap": {
+"sad": 0.071,
+"emotional": 0.59,
+"romantic": 0.326,
+"cute": 0.0,
+"happy": 0.006,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.007
+},
+"features": {
+"rms": 0.06288725490196079,
+"onsets": 4.155436859901014,
+"bpm": 99.4,
+"centroid": 1518.975438823453
+},
+"arousal": 0.286
+},
+"clean_soul": {
+"clap": {
+"sad": 0.022,
+"emotional": 0.0,
+"romantic": 0.638,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.339
+},
+"features": {
+"rms": 0.0349140522875817,
+"onsets": 1.2616959540964365,
+"bpm": 152.0,
+"centroid": 266.51619222696826
+},
+"arousal": 0.163
+},
+"lasting_hope": {
+"clap": {
+"sad": 0.001,
+"emotional": 0.054,
+"romantic": 0.942,
+"cute": 0.0,
+"happy": 0.002,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.002
+},
+"features": {
+"rms": 0.09676013986013987,
+"onsets": 2.1746682415062875,
+"bpm": 99.4,
+"centroid": 413.4032790021385
+},
+"arousal": 0.108
+},
+"touching_moments_two_-_higher": {
+"clap": {
+"sad": 0.323,
+"emotional": 0.015,
+"romantic": 0.663,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.011864367816091953,
+"onsets": 1.2283319940305362,
+"bpm": 103.4,
+"centroid": 1009.5125132262363
+},
+"arousal": 0.071
+},
+"inspired": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.169,
+"romantic": 0.369,
+"cute": 0.0,
+"happy": 0.45,
+"energetic": 0.0,
+"tense": 0.005,
+"funny": 0.001,
+"chill": 0.006
+},
+"features": {
+"rms": 0.17752902097902098,
+"onsets": 7.522634320271263,
+"bpm": 117.5,
+"centroid": 587.3256132994197
+},
+"arousal": 0.447
+},
+"monkeys_spinning_monkeys": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.003,
+"romantic": 0.028,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.969,
+"chill": 0.0
+},
+"features": {
+"rms": 0.07212800000000001,
+"onsets": 4.661389621811786,
+"bpm": 143.6,
+"centroid": 853.2502607037549
+},
+"arousal": 0.416
+},
+"sneaky_snitch": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.07800588235294117,
+"onsets": 2.356902356902357,
+"bpm": 86.1,
+"centroid": 623.9832728423812
+},
+"arousal": 0.102
+},
+"fluffing_a_duck": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.08924626865671642,
+"onsets": 2.567908564643016,
+"bpm": 80.7,
+"centroid": 759.0742843264625
+},
+"arousal": 0.123
+},
+"pixel_peeker_polka_-_faster": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.17336188118811882,
+"onsets": 4.747524752475248,
+"bpm": 143.6,
+"centroid": 2688.3474356309935
+},
+"arousal": 0.577
+},
+"local_forecast_-_elevator": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.002,
+"cute": 0.0,
+"happy": 0.004,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.994,
+"chill": 0.0
+},
+"features": {
+"rms": 0.04201005291005291,
+"onsets": 4.223044397463003,
+"bpm": 107.7,
+"centroid": 2536.539111227918
+},
+"arousal": 0.37
+},
+"carefree": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.275,
+"cute": 0.0,
+"happy": 0.02,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.706,
+"chill": 0.0
+},
+"features": {
+"rms": 0.05808682926829268,
+"onsets": 5.14282928731598,
+"bpm": 95.7,
+"centroid": 1594.3279006967475
+},
+"arousal": 0.349
+},
+"wallpaper": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.999,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.22524363636363637,
+"onsets": 4.63964373352722,
+"bpm": 92.3,
+"centroid": 810.5833005542856
+},
+"arousal": 0.386
+},
+"hidden_agenda": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.04663407407407408,
+"onsets": 3.4579785264716767,
+"bpm": 129.2,
+"centroid": 885.4195764383753
+},
+"arousal": 0.245
+},
+"darkest_child": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.017,
+"romantic": 0.983,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.11281008403361345,
+"onsets": 2.0445785151667506,
+"bpm": 86.1,
+"centroid": 740.6893545498352
+},
+"arousal": 0.105
+},
+"hitman": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.005,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.001,
+"energetic": 0.081,
+"tense": 0.892,
+"funny": 0.022,
+"chill": 0.0
+},
+"features": {
+"rms": 0.149873,
+"onsets": 4.202559378578897,
+"bpm": 152.0,
+"centroid": 1414.6283624807197
+},
+"arousal": 0.422
+},
+"sovereign_quarter": {
+"clap": {
+"sad": 0.281,
+"emotional": 0.089,
+"romantic": 0.629,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.059421993127147764,
+"onsets": 2.316403568977351,
+"bpm": 99.4,
+"centroid": 654.7462249871887
+},
+"arousal": 0.108
+},
+"blip_stream": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.199,
+"energetic": 0.066,
+"tense": 0.0,
+"funny": 0.735,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2224975352112676,
+"onsets": 3.057535015972198,
+"bpm": 99.4,
+"centroid": 2651.3321987622526
+},
+"arousal": 0.344
+},
+"aitech": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.002,
+"cute": 0.0,
+"happy": 0.827,
+"energetic": 0.005,
+"tense": 0.0,
+"funny": 0.165,
+"chill": 0.0
+},
+"features": {
+"rms": 0.07770533333333333,
+"onsets": 6.0433370883307935,
+"bpm": 103.4,
+"centroid": 1532.6758516209056
+},
+"arousal": 0.392
+},
+"tt_who_says_2080": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.402,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.597,
+"chill": 0.0
+},
+"features": {
+"rms": 0.40929,
+"onsets": 2.3984010659560293,
+"bpm": 99.4,
+"centroid": 2851.3880516344143
+},
+"arousal": 0.515
+},
+"tt_one_kiss_9436": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.927,
+"energetic": 0.068,
+"tense": 0.0,
+"funny": 0.002,
+"chill": 0.0
+},
+"features": {
+"rms": 0.49997,
+"onsets": 4.759560150992943,
+"bpm": 123.0,
+"centroid": 2363.123633074986
+},
+"arousal": 0.792
+},
+"tt_try_7553": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.982,
+"energetic": 0.018,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.26922,
+"onsets": 2.816666666666667,
+"bpm": 103.4,
+"centroid": 3053.0228068646497
+},
+"arousal": 0.408
+},
+"tt_moments_like_this_1281": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.587,
+"energetic": 0.197,
+"tense": 0.0,
+"funny": 0.216,
+"chill": 0.0
+},
+"features": {
+"rms": 0.35832,
+"onsets": 4.15,
+"bpm": 172.3,
+"centroid": 2916.378590177281
+},
+"arousal": 0.725
+},
+"tt_burn_3730": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.004,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.962,
+"energetic": 0.013,
+"tense": 0.0,
+"funny": 0.021,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4523666666666667,
+"onsets": 3.55,
+"bpm": 117.5,
+"centroid": 2553.806402275789
+},
+"arousal": 0.642
+},
+"tt_summertime_sadness_9714": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.121,
+"romantic": 0.026,
+"cute": 0.0,
+"happy": 0.807,
+"energetic": 0.0,
+"tense": 0.002,
+"funny": 0.044,
+"chill": 0.0
+},
+"features": {
+"rms": 0.30062833333333333,
+"onsets": 3.5833333333333335,
+"bpm": 112.3,
+"centroid": 2115.9546302258586
+},
+"arousal": 0.438
+},
+"tt_original_sound_8286": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.004,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.985,
+"energetic": 0.002,
+"tense": 0.0,
+"funny": 0.009,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4949240740740741,
+"onsets": 3.5411287347842126,
+"bpm": 99.4,
+"centroid": 2584.433434078436
+},
+"arousal": 0.64
+},
+"tt_jaded_2353": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.012,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.987,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.40726333333333326,
+"onsets": 2.7333333333333334,
+"bpm": 92.3,
+"centroid": 2443.437977717714
+},
+"arousal": 0.487
+},
+"tt_how_you_get_the_girl_taylor_s_version_1874": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.981,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.016,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3156916666666667,
+"onsets": 2.783333333333333,
+"bpm": 117.5,
+"centroid": 2834.999034654908
+},
+"arousal": 0.478
+},
+"tt_be_my_baby_by_ariana_grande_8094": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.001,
+"happy": 0.85,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.149,
+"chill": 0.0
+},
+"features": {
+"rms": 0.22874814814814814,
+"onsets": 2.6160648489314666,
+"bpm": 161.5,
+"centroid": 2595.7134702870912
+},
+"arousal": 0.441
+},
+"tt_son_original_2406": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.049,
+"energetic": 0.002,
+"tense": 0.0,
+"funny": 0.949,
+"chill": 0.0
+},
+"features": {
+"rms": 0.1565542857142857,
+"onsets": 3.9943741209563997,
+"bpm": 129.2,
+"centroid": 2430.9983466615804
+},
+"arousal": 0.428
+},
+"tt_sonido_original_6424": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.977,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.022,
+"chill": 0.0
+},
+"features": {
+"rms": 0.5555749999999999,
+"onsets": 3.278284446635445,
+"bpm": 123.0,
+"centroid": 2345.4823846678323
+},
+"arousal": 0.659
+},
+"tt_nhac_nen_linh_7159": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.4,
+"energetic": 0.345,
+"tense": 0.0,
+"funny": 0.255,
+"chill": 0.0
+},
+"features": {
+"rms": 0.6244607142857143,
+"onsets": 4.326756663205261,
+"bpm": 143.6,
+"centroid": 1900.0439022119024
+},
+"arousal": 0.798
+},
+"tt_original_sound_6959": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.843,
+"energetic": 0.082,
+"tense": 0.0,
+"funny": 0.075,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3364966666666667,
+"onsets": 1.948051948051948,
+"bpm": 117.5,
+"centroid": 3024.372074167798
+},
+"arousal": 0.461
+},
+"tt_am_thanh_goc_kho_kh_ai_0818": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.442,
+"energetic": 0.539,
+"tense": 0.0,
+"funny": 0.019,
+"chill": 0.0
+},
+"features": {
+"rms": 0.30473243243243237,
+"onsets": 5.33581099017786,
+"bpm": 92.3,
+"centroid": 1668.4159198093234
+},
+"arousal": 0.535
+},
+"tt_am_thanh_goc_quien_6725": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.067,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.932,
+"chill": 0.0
+},
+"features": {
+"rms": 0.25196285714285716,
+"onsets": 3.1099802092168507,
+"bpm": 103.4,
+"centroid": 1914.1852742614587
+},
+"arousal": 0.325
+},
+"tt_am_thanh_goc_basic_shop_thu_uc_0086": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.185,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.815,
+"chill": 0.0
+},
+"features": {
+"rms": 0.331451724137931,
+"onsets": 4.168056018672891,
+"bpm": 152.0,
+"centroid": 1878.2266147357382
+},
+"arousal": 0.607
+},
+"tt_babylon_8902": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.019,
+"cute": 0.0,
+"happy": 0.977,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.002,
+"chill": 0.0
+},
+"features": {
+"rms": 0.30274333333333325,
+"onsets": 3.7666666666666666,
+"bpm": 78.3,
+"centroid": 2487.226544475479
+},
+"arousal": 0.442
+},
+"tt_good_morning_sun_instrumental_2705": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.984,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.016
+},
+"features": {
+"rms": 0.08573166666666666,
+"onsets": 1.85,
+"bpm": 129.2,
+"centroid": 460.421170433591
+},
+"arousal": 0.151
+},
+"tt_pink_clouding_6358": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.01,
+"cute": 0.0,
+"happy": 0.966,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.022,
+"chill": 0.0
+},
+"features": {
+"rms": 0.30382500000000007,
+"onsets": 4.266666666666667,
+"bpm": 107.7,
+"centroid": 2189.2523317503537
+},
+"arousal": 0.518
+},
+"tt_it_s_me_4960": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.006,
+"energetic": 0.012,
+"tense": 0.0,
+"funny": 0.982,
+"chill": 0.0
+},
+"features": {
+"rms": 0.42862666666666666,
+"onsets": 4.631789403532156,
+"bpm": 143.6,
+"centroid": 2634.3260389452826
+},
+"arousal": 0.799
+},
+"tt_moon_4401": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.008,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.992,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3852766666666666,
+"onsets": 4.583333333333333,
+"bpm": 92.3,
+"centroid": 1962.3187124438027
+},
+"arousal": 0.588
+},
+"tt_sawadika_7105": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.033,
+"energetic": 0.512,
+"tense": 0.0,
+"funny": 0.454,
+"chill": 0.0
+},
+"features": {
+"rms": 0.37358166666666665,
+"onsets": 3.966666666666667,
+"bpm": 143.6,
+"centroid": 2394.4058487450925
+},
+"arousal": 0.665
+},
+"tt_made_my_night_feat_ejae_0289": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.096,
+"energetic": 0.003,
+"tense": 0.0,
+"funny": 0.901,
+"chill": 0.0
+},
+"features": {
+"rms": 0.45250526315789474,
+"onsets": 4.074202496532593,
+"bpm": 123.0,
+"centroid": 2645.980619364543
+},
+"arousal": 0.716
+},
+"tt_sun_kiss_5568": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.003,
+"romantic": 0.014,
+"cute": 0.0,
+"happy": 0.924,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.057,
+"chill": 0.0
+},
+"features": {
+"rms": 0.38206166666666674,
+"onsets": 6.933333333333334,
+"bpm": 117.5,
+"centroid": 2136.7102144208593
+},
+"arousal": 0.7
+},
+"tt_raya_slowed_0512": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.003,
+"energetic": 0.006,
+"tense": 0.0,
+"funny": 0.991,
+"chill": 0.0
+},
+"features": {
+"rms": 0.5390166666666668,
+"onsets": 2.5833333333333335,
+"bpm": 99.4,
+"centroid": 2190.016144330862
+},
+"arousal": 0.554
+},
+"tt_track_9153": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.015,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.985,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3747,
+"onsets": 4.933333333333334,
+"bpm": 129.2,
+"centroid": 2563.368362611918
+},
+"arousal": 0.726
+},
+"tt_track_8913": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.75,
+"energetic": 0.056,
+"tense": 0.024,
+"funny": 0.17,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3438483333333334,
+"onsets": 0.4,
+"bpm": 143.6,
+"centroid": 2904.651965322623
+},
+"arousal": 0.494
+},
+"tt_animal_animal_ver_1505": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.488,
+"energetic": 0.372,
+"tense": 0.0,
+"funny": 0.139,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4405616666666667,
+"onsets": 4.8,
+"bpm": 129.2,
+"centroid": 3016.015281206982
+},
+"arousal": 0.81
+},
+"tt_track_3009": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.623,
+"energetic": 0.204,
+"tense": 0.0,
+"funny": 0.172,
+"chill": 0.0
+},
+"features": {
+"rms": 0.40290833333333337,
+"onsets": 3.1333333333333333,
+"bpm": 99.4,
+"centroid": 2177.264996045229
+},
+"arousal": 0.487
+},
+"tt_kho_ve_nu_cuoi_9586": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.01,
+"romantic": 0.489,
+"cute": 0.0,
+"happy": 0.437,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.063,
+"chill": 0.0
+},
+"features": {
+"rms": 0.23239032258064515,
+"onsets": 1.5467171717171717,
+"bpm": 129.2,
+"centroid": 1779.6195834657697
+},
+"arousal": 0.275
+},
+"tt_ep_nhat_la_em_between_us_5858": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.017,
+"cute": 0.0,
+"happy": 0.961,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.022,
+"chill": 0.0
+},
+"features": {
+"rms": 0.39425499999999997,
+"onsets": 3.6166666666666667,
+"bpm": 89.1,
+"centroid": 1977.8820054805474
+},
+"arousal": 0.498
+},
+"tt_moianh_2070": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.056,
+"romantic": 0.012,
+"cute": 0.0,
+"happy": 0.918,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.013,
+"chill": 0.0
+},
+"features": {
+"rms": 0.31801833333333335,
+"onsets": 2.966666666666667,
+"bpm": 117.5,
+"centroid": 1479.6064233275342
+},
+"arousal": 0.395
+},
+"tt_em_2305": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.145,
+"cute": 0.0,
+"happy": 0.85,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.003,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2507233333333333,
+"onsets": 2.9,
+"bpm": 143.6,
+"centroid": 1269.40119842992
+},
+"arousal": 0.364
+},
+"tt_patient_zero_8054": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.948,
+"energetic": 0.013,
+"tense": 0.0,
+"funny": 0.038,
+"chill": 0.0
+},
+"features": {
+"rms": 0.34492500000000004,
+"onsets": 4.4,
+"bpm": 92.3,
+"centroid": 2327.3201600628763
+},
+"arousal": 0.566
+},
+"tt_safe_sound_taylor_s_version_2769": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.007,
+"romantic": 0.82,
+"cute": 0.0,
+"happy": 0.173,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.20984166666666665,
+"onsets": 2.1166666666666667,
+"bpm": 71.8,
+"centroid": 1691.5646271158967
+},
+"arousal": 0.176
+},
+"tt_van_vuong_chu_sau_e_em_qua_cau_remix_1300": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.367,
+"tense": 0.0,
+"funny": 0.633,
+"chill": 0.0
+},
+"features": {
+"rms": 0.21765714285714285,
+"onsets": 1.458137347130762,
+"bpm": 143.6,
+"centroid": 1888.9927682275031
+},
+"arousal": 0.301
+},
+"tt_i_want_you_back_radio_edit_2128": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.92,
+"energetic": 0.032,
+"tense": 0.0,
+"funny": 0.047,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3557733333333334,
+"onsets": 4.263824117255163,
+"bpm": 112.3,
+"centroid": 3095.9325270682184
+},
+"arousal": 0.656
+},
+"tt_cats_sped_up_3169": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.966,
+"energetic": 0.026,
+"tense": 0.0,
+"funny": 0.008,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2579970588235294,
+"onsets": 4.671532846715328,
+"bpm": 123.0,
+"centroid": 2585.0415153772838
+},
+"arousal": 0.572
+},
+"tt_ramalama_bang_bang_5489": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.115,
+"energetic": 0.321,
+"tense": 0.0,
+"funny": 0.562,
+"chill": 0.0
+},
+"features": {
+"rms": 0.29126500000000005,
+"onsets": 5.216666666666667,
+"bpm": 107.7,
+"centroid": 2785.673389822024
+},
+"arousal": 0.612
+},
+"tt_swim_9425": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.002,
+"cute": 0.0,
+"happy": 0.953,
+"energetic": 0.037,
+"tense": 0.0,
+"funny": 0.005,
+"chill": 0.0
+},
+"features": {
+"rms": 0.45816999999999997,
+"onsets": 4.45,
+"bpm": 123.0,
+"centroid": 2653.919034256316
+},
+"arousal": 0.768
+},
+"tt_porchlight_after_rain_8512": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.043,
+"romantic": 0.005,
+"cute": 0.0,
+"happy": 0.763,
+"energetic": 0.11,
+"tense": 0.079,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.21253541666666667,
+"onsets": 2.6771326090346728,
+"bpm": 129.2,
+"centroid": 1134.078690174389
+},
+"arousal": 0.289
+},
+"tt_come_back_home_1393": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.312,
+"romantic": 0.079,
+"cute": 0.0,
+"happy": 0.609,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.26290847457627115,
+"onsets": 2.2340780260086697,
+"bpm": 129.2,
+"centroid": 3006.0287704584757
+},
+"arousal": 0.419
+},
+"tt_how_you_like_that_3154": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.54,
+"energetic": 0.012,
+"tense": 0.0,
+"funny": 0.448,
+"chill": 0.0
+},
+"features": {
+"rms": 0.45786774193548385,
+"onsets": 3.8571883965572202,
+"bpm": 129.2,
+"centroid": 2517.857559326376
+},
+"arousal": 0.706
+},
+"tt_into_the_weeds_7792": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.57,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.428,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2158816666666667,
+"onsets": 3.9,
+"bpm": 112.3,
+"centroid": 2554.043597801073
+},
+"arousal": 0.437
+},
+"tt_hay_ngu_cung_cun_instrumental_7585": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.405,
+"cute": 0.0,
+"happy": 0.44,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.002,
+"chill": 0.153
+},
+"features": {
+"rms": 0.10543166666666666,
+"onsets": 2.5166666666666666,
+"bpm": 184.6,
+"centroid": 513.682612259114
+},
+"arousal": 0.264
+},
+"tt_cheri_cheri_lady_special_dance_version_5825": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.218,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.779,
+"chill": 0.0
+},
+"features": {
+"rms": 0.28105500000000005,
+"onsets": 5.083333333333333,
+"bpm": 112.3,
+"centroid": 2520.0823803617423
+},
+"arousal": 0.589
+},
+"tt_inside_me_9156": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.002,
+"happy": 0.926,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.072,
+"chill": 0.0
+},
+"features": {
+"rms": 0.49622499999999997,
+"onsets": 5.716666666666667,
+"bpm": 143.6,
+"centroid": 1938.8025975503483
+},
+"arousal": 0.839
+},
+"tt_pretty_girl_0625": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.771,
+"energetic": 0.069,
+"tense": 0.0,
+"funny": 0.159,
+"chill": 0.0
+},
+"features": {
+"rms": 0.43463999999999997,
+"onsets": 4.066666666666666,
+"bpm": 136.0,
+"centroid": 3431.1607744111343
+},
+"arousal": 0.772
+},
+"tt_dracula_with_jennie_5169": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.068,
+"romantic": 0.01,
+"cute": 0.0,
+"happy": 0.84,
+"energetic": 0.008,
+"tense": 0.0,
+"funny": 0.074,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4789557692307692,
+"onsets": 3.691597769659681,
+"bpm": 117.5,
+"centroid": 2203.9655463770023
+},
+"arousal": 0.642
+},
+"tt_run_it_8577": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.811,
+"energetic": 0.018,
+"tense": 0.001,
+"funny": 0.168,
+"chill": 0.0
+},
+"features": {
+"rms": 0.44350166666666674,
+"onsets": 2.35,
+"bpm": 143.6,
+"centroid": 2314.556334123493
+},
+"arousal": 0.586
+},
+"tt_montagem_dauntless_slowed_8129": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.6045491525423728,
+"onsets": 4.010067114093959,
+"bpm": 107.7,
+"centroid": 1858.255726697942
+},
+"arousal": 0.67
+},
+"tt_back_in_my_mode_9387": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.006,
+"energetic": 0.993,
+"tense": 0.0,
+"funny": 0.001,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2666,
+"onsets": 3.9941902687000725,
+"bpm": 99.4,
+"centroid": 2184.4298504755834
+},
+"arousal": 0.426
+},
+"tt_montagem_alquimia_slowed_5329": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4616583333333333,
+"onsets": 3.6,
+"bpm": 107.7,
+"centroid": 2338.2979149750745
+},
+"arousal": 0.61
+},
+"tt_sign_6433": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.001,
+"happy": 0.841,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.158,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3708433333333334,
+"onsets": 5.25,
+"bpm": 107.7,
+"centroid": 2418.131295542341
+},
+"arousal": 0.675
+},
+"tt_montagem_gosta_slowed_3665": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.6393649999999999,
+"onsets": 6.066666666666666,
+"bpm": 117.5,
+"centroid": 3011.4511129313464
+},
+"arousal": 0.886
+},
+"tt_fever_dream_6513": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.889,
+"energetic": 0.044,
+"tense": 0.0,
+"funny": 0.065,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4727083333333333,
+"onsets": 4.133333333333334,
+"bpm": 129.2,
+"centroid": 2831.9922217684543
+},
+"arousal": 0.771
+},
+"tt_i_don_t_play_bout_you_jerseyclub_slowed_9665": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.002,
+"cute": 0.0,
+"happy": 0.661,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.336,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3937933333333334,
+"onsets": 3.183333333333333,
+"bpm": 117.5,
+"centroid": 2483.940116007087
+},
+"arousal": 0.549
+},
+"tt_feat_5136": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.011,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.989,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2920616666666666,
+"onsets": 4.55,
+"bpm": 117.5,
+"centroid": 1770.1685475932486
+},
+"arousal": 0.513
+},
+"tt_track_2705": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.023,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.977,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2479883333333333,
+"onsets": 3.85,
+"bpm": 161.5,
+"centroid": 2561.3322988348796
+},
+"arousal": 0.548
+},
+"tt_track_3969": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.06,
+"energetic": 0.003,
+"tense": 0.0,
+"funny": 0.936,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4317316666666667,
+"onsets": 4.75,
+"bpm": 161.5,
+"centroid": 2526.3503877612866
+},
+"arousal": 0.821
+},
+"tt_track_9434": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2623922580645161,
+"onsets": 3.8471452506766335,
+"bpm": 143.6,
+"centroid": 2543.6245176333655
+},
+"arousal": 0.533
+},
+"tt_chill_remix_anh_7275": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.632,
+"energetic": 0.367,
+"tense": 0.0,
+"funny": 0.001,
+"chill": 0.0
+},
+"features": {
+"rms": 0.19467727272727267,
+"onsets": 4.824462061155153,
+"bpm": 129.2,
+"centroid": 3133.350104249833
+},
+"arousal": 0.589
+},
+"tt_attention_2738": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.003,
+"cute": 0.0,
+"happy": 0.973,
+"energetic": 0.016,
+"tense": 0.0,
+"funny": 0.006,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4728483333333333,
+"onsets": 4.683333333333334,
+"bpm": 99.4,
+"centroid": 2127.2204087844034
+},
+"arousal": 0.696
+},
+"tt_no_surprises_1618": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.052,
+"cute": 0.002,
+"happy": 0.878,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.068,
+"chill": 0.0
+},
+"features": {
+"rms": 0.28798000000000007,
+"onsets": 3.816666666666667,
+"bpm": 152.0,
+"centroid": 1387.80404095736
+},
+"arousal": 0.486
+},
+"tt_je_te_laisserai_des_mots_0514": {
+"clap": {
+"sad": 0.018,
+"emotional": 0.031,
+"romantic": 0.95,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.001,
+"chill": 0.0
+},
+"features": {
+"rms": 0.141295,
+"onsets": 2.25,
+"bpm": 136.0,
+"centroid": 772.9109034213976
+},
+"arousal": 0.22
+},
+"tt_linda_e_sensual_0689": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.008,
+"romantic": 0.005,
+"cute": 0.0,
+"happy": 0.177,
+"energetic": 0.809,
+"tense": 0.0,
+"funny": 0.001,
+"chill": 0.0
+},
+"features": {
+"rms": 0.345175,
+"onsets": 3.7463976945244957,
+"bpm": 86.1,
+"centroid": 1472.629048212716
+},
+"arousal": 0.424
+},
+"tt_great_little_things_original_khaen_versi_6113": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.23553166666666667,
+"onsets": 3.2333333333333334,
+"bpm": 95.7,
+"centroid": 2002.6990118317044
+},
+"arousal": 0.312
+},
+"tt_suara_asli_galuh_6391": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.032,
+"cute": 0.0,
+"happy": 0.565,
+"energetic": 0.038,
+"tense": 0.0,
+"funny": 0.363,
+"chill": 0.0
+},
+"features": {
+"rms": 0.11095555555555556,
+"onsets": 3.248898678414097,
+"bpm": 129.2,
+"centroid": 2117.429780707256
+},
+"arousal": 0.32
+},
+"tt_sandwich_story_0273": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.013,
+"romantic": 0.146,
+"cute": 0.0,
+"happy": 0.738,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.103,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3056316666666667,
+"onsets": 2.7666666666666666,
+"bpm": 161.5,
+"centroid": 2348.658312366647
+},
+"arousal": 0.505
+},
+"tt_nguoi_co_thuong_3729": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.008,
+"romantic": 0.038,
+"cute": 0.0,
+"happy": 0.949,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.006,
+"chill": 0.0
+},
+"features": {
+"rms": 0.28538666666666673,
+"onsets": 3.683333333333333,
+"bpm": 117.5,
+"centroid": 1718.336272286262
+},
+"arousal": 0.414
+},
+"tt_raya_ultra_slowed_3280": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.017,
+"energetic": 0.05,
+"tense": 0.0,
+"funny": 0.933,
+"chill": 0.0
+},
+"features": {
+"rms": 0.5236083333333333,
+"onsets": 2.183333333333333,
+"bpm": 83.4,
+"centroid": 1943.7401101524456
+},
+"arousal": 0.482
+},
+"tt_x_x_slowed_1232": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.999,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.5485416666666667,
+"onsets": 5.333333333333333,
+"bpm": 112.3,
+"centroid": 2327.157088375837
+},
+"arousal": 0.804
+},
+"tt_noite_na_praia_2337": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.001,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.999,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4937066666666667,
+"onsets": 3.933333333333333,
+"bpm": 89.1,
+"centroid": 1500.0909888986528
+},
+"arousal": 0.585
+},
+"tt_skorntekk_slowed_1936": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.798,
+"tense": 0.202,
+"funny": 0.001,
+"chill": 0.0
+},
+"features": {
+"rms": 0.727,
+"onsets": 2.5,
+"bpm": 83.4,
+"centroid": 1556.3376525009862
+},
+"arousal": 0.505
+},
+"tt_love_story_taylors_version_5185": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.973,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.025,
+"chill": 0.0
+},
+"features": {
+"rms": 0.35938833333333337,
+"onsets": 3.466666666666667,
+"bpm": 117.5,
+"centroid": 2846.585080288456
+},
+"arousal": 0.573
+},
+"tt_the_archer_7986": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.088,
+"romantic": 0.089,
+"cute": 0.0,
+"happy": 0.761,
+"energetic": 0.0,
+"tense": 0.016,
+"funny": 0.041,
+"chill": 0.005
+},
+"features": {
+"rms": 0.17215400000000003,
+"onsets": 3.896870694745129,
+"bpm": 129.2,
+"centroid": 1479.5736926159743
+},
+"arousal": 0.357
+},
+"tt_the_best_day_taylors_version_2098": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.006,
+"romantic": 0.078,
+"cute": 0.0,
+"happy": 0.9,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.017,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3145216666666667,
+"onsets": 4.1,
+"bpm": 123.0,
+"centroid": 2155.0023630143323
+},
+"arousal": 0.537
+},
+"tt_ruin_the_friendship_0497": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.003,
+"cute": 0.0,
+"happy": 0.969,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.027,
+"chill": 0.0
+},
+"features": {
+"rms": 0.35062,
+"onsets": 4.733333333333333,
+"bpm": 107.7,
+"centroid": 2351.799679597111
+},
+"arousal": 0.628
+},
+"tt_cleveland_7206": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.974,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.023,
+"chill": 0.0
+},
+"features": {
+"rms": 0.332905,
+"onsets": 4.3,
+"bpm": 152.0,
+"centroid": 2499.593888497914
+},
+"arousal": 0.679
+},
+"tt_hate_that_i_made_you_love_me_9808": {
+"clap": {
+"sad": 0.001,
+"emotional": 0.07,
+"romantic": 0.215,
+"cute": 0.0,
+"happy": 0.713,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.001,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3472483333333333,
+"onsets": 3.066666666666667,
+"bpm": 95.7,
+"centroid": 1635.1408021639506
+},
+"arousal": 0.393
+},
+"tt_pink_clouding_4438": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.01,
+"cute": 0.0,
+"happy": 0.966,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.022,
+"chill": 0.0
+},
+"features": {
+"rms": 0.30382500000000007,
+"onsets": 4.266666666666667,
+"bpm": 107.7,
+"centroid": 2189.2523317503537
+},
+"arousal": 0.523
+},
+"tt_cruel_summer_4754": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.954,
+"energetic": 0.01,
+"tense": 0.0,
+"funny": 0.034,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3034383333333333,
+"onsets": 3.716666666666667,
+"bpm": 172.3,
+"centroid": 2198.885104021386
+},
+"arousal": 0.558
+},
+"tt_love_story_6242": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.002,
+"happy": 0.971,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.026,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3168083333333334,
+"onsets": 3.216666666666667,
+"bpm": 117.5,
+"centroid": 2679.4633887146183
+},
+"arousal": 0.5
+},
+"tt_you_re_my_forever_9168": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.988,
+"energetic": 0.011,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.30187166666666665,
+"onsets": 3.4166666666666665,
+"bpm": 143.6,
+"centroid": 3102.2449572930573
+},
+"arousal": 0.578
+},
+"tt_lalala_2321": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.02,
+"romantic": 0.057,
+"cute": 0.0,
+"happy": 0.922,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.38674166666666665,
+"onsets": 3.85,
+"bpm": 198.8,
+"centroid": 1511.6317354480068
+},
+"arousal": 0.617
+},
+"tt_love_story_8305": {
+"clap": {
+"sad": 0.002,
+"emotional": 0.027,
+"romantic": 0.951,
+"cute": 0.0,
+"happy": 0.017,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.004,
+"chill": 0.0
+},
+"features": {
+"rms": 0.16759333333333334,
+"onsets": 4.365211596134621,
+"bpm": 95.7,
+"centroid": 2355.7642125077577
+},
+"arousal": 0.41
+},
+"tt_cruel_summer_5714": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.045,
+"romantic": 0.002,
+"cute": 0.0,
+"happy": 0.95,
+"energetic": 0.002,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.36174666666666666,
+"onsets": 5.2,
+"bpm": 112.3,
+"centroid": 2273.0163244674422
+},
+"arousal": 0.657
+},
+"tt_principios_de_um_campeao_9927": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.133,
+"energetic": 0.004,
+"tense": 0.0,
+"funny": 0.863,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2172947368421053,
+"onsets": 3.361344537815126,
+"bpm": 123.0,
+"centroid": 1862.2070890194782
+},
+"arousal": 0.35
+},
+"tt_buong_oi_tay_nhau_ra_2977": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.043,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.957,
+"chill": 0.0
+},
+"features": {
+"rms": 0.293905,
+"onsets": 4.3,
+"bpm": 112.3,
+"centroid": 1621.5538671313598
+},
+"arousal": 0.49
+},
+"tt_trang_ram_hoi_su_5072": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.002,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.998,
+"chill": 0.0
+},
+"features": {
+"rms": 0.31751538461538464,
+"onsets": 4.763104838709677,
+"bpm": 143.6,
+"centroid": 2776.9111192322353
+},
+"arousal": 0.717
+},
+"tt_hay_trao_cho_anh_9538": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.565,
+"energetic": 0.09,
+"tense": 0.0,
+"funny": 0.343,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3149766666666666,
+"onsets": 4.033333333333333,
+"bpm": 129.2,
+"centroid": 1755.5745459330474
+},
+"arousal": 0.528
+},
+"tt_nhu_ngay_hom_qua_4049": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.136,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.864,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2735183333333333,
+"onsets": 4.933333333333334,
+"bpm": 112.3,
+"centroid": 1552.4193587465697
+},
+"arousal": 0.503
+},
+"tt_jelly_fish_jam_techno_mix_3265": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 1.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4927333333333333,
+"onsets": 5.416666666666667,
+"bpm": 152.0,
+"centroid": 2788.409128732681
+},
+"arousal": 0.905
+},
+"tt_love_is_gone_acoustic_1281": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.01,
+"romantic": 0.207,
+"cute": 0.001,
+"happy": 0.522,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.259,
+"chill": 0.0
+},
+"features": {
+"rms": 0.20506333333333332,
+"onsets": 1.7666666666666666,
+"bpm": 143.6,
+"centroid": 1187.2981462954162
+},
+"arousal": 0.264
+},
+"tt_whisky_oscar_el_ruso_samuel_g_aissa_nick_6064": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.309,
+"energetic": 0.282,
+"tense": 0.0,
+"funny": 0.409,
+"chill": 0.0
+},
+"features": {
+"rms": 0.43056470588235296,
+"onsets": 5.571187394485087,
+"bpm": 112.3,
+"centroid": 2506.2070056323355
+},
+"arousal": 0.757
+},
+"tt_comedy_scenes_comical_stupid_odd_lovely__5345": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.16582846153846154,
+"onsets": 2.2317662397423117,
+"bpm": 89.1,
+"centroid": 1309.2850703728382
+},
+"arousal": 0.146
+},
+"tt_funny_song_7666": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.15558333333333338,
+"onsets": 4.116666666666666,
+"bpm": 161.5,
+"centroid": 1300.0950928677412
+},
+"arousal": 0.42
+},
+"tt_secret_short_2_6913": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.003,
+"cute": 0.0,
+"happy": 0.66,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.336,
+"chill": 0.0
+},
+"features": {
+"rms": 0.37359069767441866,
+"onsets": 4.5813953488372094,
+"bpm": 129.2,
+"centroid": 2098.7245727571544
+},
+"arousal": 0.657
+},
+"tt_yeu_voi_vang_2866": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.006,
+"cute": 0.0,
+"happy": 0.72,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.273,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3078733333333334,
+"onsets": 3.3833333333333333,
+"bpm": 89.1,
+"centroid": 1805.677427270557
+},
+"arousal": 0.386
+},
+"tt_ai_ua_em_ve_cukak_remix_1008": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.009,
+"romantic": 0.007,
+"cute": 0.0,
+"happy": 0.981,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.003,
+"chill": 0.0
+},
+"features": {
+"rms": 0.23533833333333334,
+"onsets": 4.25,
+"bpm": 129.2,
+"centroid": 1903.2682577380338
+},
+"arousal": 0.48
+},
+"tt_canh_hoa_heo_tan_remix_0032": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.446,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.553,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2740535714285714,
+"onsets": 4.288224956063269,
+"bpm": 136.0,
+"centroid": 1558.2387977231724
+},
+"arousal": 0.524
+},
+"tt_bad_4657": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.016,
+"energetic": 0.058,
+"tense": 0.0,
+"funny": 0.927,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4126166666666665,
+"onsets": 4.65,
+"bpm": 123.0,
+"centroid": 2300.388862916931
+},
+"arousal": 0.698
+},
+"tt_i_walk_this_earth_all_by_myself_5138": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.042,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.958,
+"chill": 0.0
+},
+"features": {
+"rms": 0.18911833333333333,
+"onsets": 3.933333333333333,
+"bpm": 83.4,
+"centroid": 1175.0162375943673
+},
+"arousal": 0.286
+},
+"tt_montagem_taliba_slowed_6432": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.5170116666666665,
+"onsets": 3.9833333333333334,
+"bpm": 112.3,
+"centroid": 2379.469675564259
+},
+"arousal": 0.697
+},
+"tt_japanese_style_dramatic_piano_song_7234": {
+"clap": {
+"sad": 0.013,
+"emotional": 0.045,
+"romantic": 0.839,
+"cute": 0.0,
+"happy": 0.068,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.035,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2461346303501946,
+"onsets": 2.5438188304637817,
+"bpm": 80.7,
+"centroid": 790.9042103980076
+},
+"arousal": 0.216
+},
+"tt_lemonade_4337": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.113,
+"energetic": 0.174,
+"tense": 0.0,
+"funny": 0.713,
+"chill": 0.0
+},
+"features": {
+"rms": 0.5485183333333334,
+"onsets": 4.283333333333333,
+"bpm": 129.2,
+"centroid": 2777.085362655876
+},
+"arousal": 0.817
+},
+"tt_switchblade_feat_ty_dolla_ign_9025": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.013,
+"energetic": 0.747,
+"tense": 0.0,
+"funny": 0.24,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4574483333333334,
+"onsets": 5.433333333333334,
+"bpm": 86.1,
+"centroid": 3097.790109158718
+},
+"arousal": 0.779
+},
+"tt_kiss_n_tell_7217": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.974,
+"energetic": 0.02,
+"tense": 0.0,
+"funny": 0.003,
+"chill": 0.0
+},
+"features": {
+"rms": 0.48273833333333344,
+"onsets": 2.4166666666666665,
+"bpm": 129.2,
+"centroid": 3591.586794791609
+},
+"arousal": 0.665
+},
+"tt_serenade_karina_winter_2241": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.144,
+"energetic": 0.026,
+"tense": 0.0,
+"funny": 0.83,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4535983333333334,
+"onsets": 5.616666666666666,
+"bpm": 117.5,
+"centroid": 2618.5737940618246
+},
+"arousal": 0.799
+},
+"tt_overdrive_5472": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.038,
+"energetic": 0.014,
+"tense": 0.0,
+"funny": 0.948,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3773766666666666,
+"onsets": 3.1,
+"bpm": 103.4,
+"centroid": 2941.3846385322868
+},
+"arousal": 0.535
+},
+"tt_looks_can_kill_preview_0705": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.013,
+"energetic": 0.964,
+"tense": 0.0,
+"funny": 0.023,
+"chill": 0.0
+},
+"features": {
+"rms": 0.43529999999999996,
+"onsets": 6.190476190476191,
+"bpm": 129.2,
+"centroid": 3042.786003668116
+},
+"arousal": 0.859
+},
+"tt_super_icy_leeseo_solo_4768": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.606,
+"energetic": 0.295,
+"tense": 0.0,
+"funny": 0.099,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4633366666666666,
+"onsets": 3.8,
+"bpm": 136.0,
+"centroid": 2817.74718499555
+},
+"arousal": 0.745
+},
+"tt_iconic_heart_korean_version_6390": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.059,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.941,
+"chill": 0.0
+},
+"features": {
+"rms": 0.37019666666666673,
+"onsets": 3.3666666666666667,
+"bpm": 152.0,
+"centroid": 2922.541756204494
+},
+"arousal": 0.647
+},
+"tt_singasong_3921": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.685,
+"energetic": 0.193,
+"tense": 0.0,
+"funny": 0.122,
+"chill": 0.0
+},
+"features": {
+"rms": 0.38773,
+"onsets": 2.3666666666666667,
+"bpm": 143.6,
+"centroid": 2959.967538950301
+},
+"arousal": 0.586
+},
+"tt_upside_down_original_chic_mix_1601": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.015,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.985,
+"chill": 0.0
+},
+"features": {
+"rms": 0.28150833333333336,
+"onsets": 4.5,
+"bpm": 107.7,
+"centroid": 2330.893241279654
+},
+"arousal": 0.528
+},
+"tt_let_me_know_jerseyclub_slowed_8353": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.011,
+"romantic": 0.019,
+"cute": 0.0,
+"happy": 0.848,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.121,
+"chill": 0.0
+},
+"features": {
+"rms": 0.5331633333333333,
+"onsets": 3.8333333333333335,
+"bpm": 123.0,
+"centroid": 2236.8759575424456
+},
+"arousal": 0.688
+},
+"tt_boyfriend_4420": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.934,
+"energetic": 0.003,
+"tense": 0.0,
+"funny": 0.061,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4202883333333333,
+"onsets": 4.2,
+"bpm": 103.4,
+"centroid": 2822.447566477067
+},
+"arousal": 0.676
+},
+"tt_track_1378": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.007,
+"energetic": 0.003,
+"tense": 0.0,
+"funny": 0.99,
+"chill": 0.0
+},
+"features": {
+"rms": 0.41574000000000005,
+"onsets": 2.533333333333333,
+"bpm": 161.5,
+"centroid": 3022.1573163654994
+},
+"arousal": 0.649
+},
+"tt_track_0897": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.11,
+"energetic": 0.007,
+"tense": 0.0,
+"funny": 0.883,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4029216666666667,
+"onsets": 3.1,
+"bpm": 152.0,
+"centroid": 2510.062425074825
+},
+"arousal": 0.621
+},
+"tt_track_1201": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.021,
+"happy": 0.283,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.695,
+"chill": 0.0
+},
+"features": {
+"rms": 0.39732833333333323,
+"onsets": 5.016666666666667,
+"bpm": 129.2,
+"centroid": 2518.031714960624
+},
+"arousal": 0.763
+},
+"tt_track_8898": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.493,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.507,
+"chill": 0.0
+},
+"features": {
+"rms": 0.34457499999999996,
+"onsets": 4.183333333333334,
+"bpm": 184.6,
+"centroid": 2151.200152186136
+},
+"arousal": 0.651
+},
+"tt_marigold_6193": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.628,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.372,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4391366666666666,
+"onsets": 3.283333333333333,
+"bpm": 107.7,
+"centroid": 2601.799035910758
+},
+"arousal": 0.594
+},
+"tt_almost_lonely_1222": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.009,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.991,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4807956521739132,
+"onsets": 5.722763883001272,
+"bpm": 99.4,
+"centroid": 2289.4840110089267
+},
+"arousal": 0.766
+},
+"tt_track_0082": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3991,
+"onsets": 4.0047818290496116,
+"bpm": 99.4,
+"centroid": 2102.9109271065286
+},
+"arousal": 0.565
+},
+"tt_track_1249": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.014,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.986,
+"chill": 0.0
+},
+"features": {
+"rms": 0.504616393442623,
+"onsets": 0.9144350097975179,
+"bpm": 83.4,
+"centroid": 2733.5205033627763
+},
+"arousal": 0.506
+},
+"tt_sayonara_mata_itsuka_sayonara_3169": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.012,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.987,
+"chill": 0.0
+},
+"features": {
+"rms": 0.34611,
+"onsets": 3.6333333333333333,
+"bpm": 123.0,
+"centroid": 2157.271001590878
+},
+"arousal": 0.52
+},
+"tt_lemon_9218": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.017,
+"cute": 0.0,
+"happy": 0.94,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.041,
+"chill": 0.0
+},
+"features": {
+"rms": 0.33214333333333335,
+"onsets": 2.816666666666667,
+"bpm": 86.1,
+"centroid": 2032.017702277816
+},
+"arousal": 0.378
+},
+"tt_iris_out_7712": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.002,
+"energetic": 0.008,
+"tense": 0.0,
+"funny": 0.99,
+"chill": 0.0
+},
+"features": {
+"rms": 0.36188166666666677,
+"onsets": 3.9166666666666665,
+"bpm": 136.0,
+"centroid": 2790.5269689600364
+},
+"arousal": 0.664
+},
+"tt_kick_back_5233": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.001,
+"energetic": 0.018,
+"tense": 0.0,
+"funny": 0.981,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4109883333333333,
+"onsets": 3.433333333333333,
+"bpm": 103.4,
+"centroid": 2499.7795415535734
+},
+"arousal": 0.566
+},
+"tt_happier_3058": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.036,
+"romantic": 0.019,
+"cute": 0.0,
+"happy": 0.943,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.002,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3117816666666666,
+"onsets": 3.6333333333333333,
+"bpm": 172.3,
+"centroid": 1592.0422260760627
+},
+"arousal": 0.525
+},
+"tt_purple_7408": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.84,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.157,
+"chill": 0.0
+},
+"features": {
+"rms": 0.39268333333333333,
+"onsets": 4.283333333333333,
+"bpm": 73.8,
+"centroid": 1804.573236896318
+},
+"arousal": 0.546
+},
+"tt_training_season_live_from_the_royal_albe_1558": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.03,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.967,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2638285714285714,
+"onsets": 2.36630383341221,
+"bpm": 123.0,
+"centroid": 2523.3994736600503
+},
+"arousal": 0.374
+},
+"tt_drivers_license_8321": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.064,
+"romantic": 0.005,
+"cute": 0.0,
+"happy": 0.866,
+"energetic": 0.001,
+"tense": 0.017,
+"funny": 0.047,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3726066666666667,
+"onsets": 3.066666666666667,
+"bpm": 71.8,
+"centroid": 1565.430016620068
+},
+"arousal": 0.389
+},
+"tt_good_luck_babe_5905": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.356,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.643,
+"chill": 0.0
+},
+"features": {
+"rms": 0.30908499999999994,
+"onsets": 4.183333333333334,
+"bpm": 117.5,
+"centroid": 2192.255918996962
+},
+"arousal": 0.536
+},
+"tt_emails_i_cant_send_7153": {
+"clap": {
+"sad": 0.009,
+"emotional": 0.168,
+"romantic": 0.779,
+"cute": 0.0,
+"happy": 0.039,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.006,
+"chill": 0.0
+},
+"features": {
+"rms": 0.17770000000000005,
+"onsets": 3.65,
+"bpm": 107.7,
+"centroid": 2005.7063605287212
+},
+"arousal": 0.332
+},
+"tt_skin_9793": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.029,
+"romantic": 0.125,
+"cute": 0.0,
+"happy": 0.839,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.006,
+"chill": 0.0
+},
+"features": {
+"rms": 0.275955,
+"onsets": 2.5,
+"bpm": 107.7,
+"centroid": 2593.236921008176
+},
+"arousal": 0.384
+},
+"tt_feels_like_loneliness_8672": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.001,
+"cute": 0.0,
+"happy": 0.75,
+"energetic": 0.011,
+"tense": 0.0,
+"funny": 0.237,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4258733333333333,
+"onsets": 3.331112591605596,
+"bpm": 129.2,
+"centroid": 2248.6319530360615
+},
+"arousal": 0.613
+},
+"tt_thuy_chung_ciray_remix_1_7106": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.05,
+"energetic": 0.95,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.42637959183673463,
+"onsets": 4.221635883905013,
+"bpm": 136.0,
+"centroid": 2360.6802524072427
+},
+"arousal": 0.723
+},
+"tt_thuy_chung_remix_1873": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.964,
+"energetic": 0.036,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4555566666666666,
+"onsets": 4.333333333333333,
+"bpm": 136.0,
+"centroid": 2178.9872126983614
+},
+"arousal": 0.748
+},
+"tt_giai_ieu_tinh_yeu_love_you_3000_8433": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.979,
+"energetic": 0.02,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2747066666666667,
+"onsets": 3.9166666666666665,
+"bpm": 143.6,
+"centroid": 1202.1132359168248
+},
+"arousal": 0.469
+},
+"tt_16_shots_7729": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.14867916666666667,
+"onsets": 4.475183075671278,
+"bpm": 129.2,
+"centroid": 2453.0995031833017
+},
+"arousal": 0.484
+},
+"tt_days_like_this_6498": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.32248837209302333,
+"onsets": 5.240274599542333,
+"bpm": 161.5,
+"centroid": 1749.40370812761
+},
+"arousal": 0.674
+},
+"tt_cool_hardtekk_slowed_9681": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 1.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.6507483333333333,
+"onsets": 3.4,
+"bpm": 129.2,
+"centroid": 2435.9686040710358
+},
+"arousal": 0.718
+},
+"tt_body_on_body_1694": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.003,
+"romantic": 0.003,
+"cute": 0.0,
+"happy": 0.364,
+"energetic": 0.629,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.1957533333333333,
+"onsets": 4.216666666666667,
+"bpm": 95.7,
+"centroid": 3195.5686652084505
+},
+"arousal": 0.468
+},
+"tt_yeu_anh_i_me_anh_ban_banh_mi_tiktok_remi_2459": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.002,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.998,
+"chill": 0.0
+},
+"features": {
+"rms": 0.33446551724137935,
+"onsets": 5.577822311289245,
+"bpm": 129.2,
+"centroid": 2889.6034019737
+},
+"arousal": 0.746
+},
+"tt_0_30_theta_6hz_binaural_beats_1904": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.969,
+"funny": 0.0,
+"chill": 0.031
+},
+"features": {
+"rms": 0.24868333333333328,
+"onsets": 1.0666666666666667,
+"bpm": 64.6,
+"centroid": 139.33152924477469
+},
+"arousal": 0.142
+},
+"tt_a_comical_comedy_orchestra_1610450_9841": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.08213206106870229,
+"onsets": 3.2111136415395127,
+"bpm": 123.0,
+"centroid": 1593.4272231800119
+},
+"arousal": 0.257
+},
+"tt_il_ballo_della_sora_assunta_1202": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.08,
+"energetic": 0.012,
+"tense": 0.0,
+"funny": 0.909,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3657866666666666,
+"onsets": 4.6984338553815395,
+"bpm": 129.2,
+"centroid": 2473.800640944567
+},
+"arousal": 0.71
+},
+"tt_nhe_buong_3796": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.005,
+"cute": 0.0,
+"happy": 0.076,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.92,
+"chill": 0.0
+},
+"features": {
+"rms": 0.190975,
+"onsets": 3.2,
+"bpm": 123.0,
+"centroid": 1526.4640109723036
+},
+"arousal": 0.298
+},
+"tt_hey_ya_my_baby_don_t_mess_around_8514": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.193,
+"energetic": 0.085,
+"tense": 0.0,
+"funny": 0.721,
+"chill": 0.0
+},
+"features": {
+"rms": 0.4476716666666667,
+"onsets": 3.8333333333333335,
+"bpm": 161.5,
+"centroid": 1830.8443256541482
+},
+"arousal": 0.679
+},
+"tt_fall_october_halloween_horror_classic_17_5250": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.002,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.998,
+"chill": 0.0
+},
+"features": {
+"rms": 0.18569172413793103,
+"onsets": 2.459973888545317,
+"bpm": 143.6,
+"centroid": 1155.4983542104922
+},
+"arousal": 0.278
+},
+"tt_this_is_halloween_9520": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.17727241379310346,
+"onsets": 3.945111492281304,
+"bpm": 83.4,
+"centroid": 2226.9327600423953
+},
+"arousal": 0.338
+},
+"tt_halloween_cute_horror_song_6641": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.22460451127819547,
+"onsets": 1.9535652565932826,
+"bpm": 161.5,
+"centroid": 1987.4687932334896
+},
+"arousal": 0.343
+},
+"tt_spooky_scary_skeletons_house_vip_remix_9009": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.145,
+"energetic": 0.488,
+"tense": 0.0,
+"funny": 0.367,
+"chill": 0.0
+},
+"features": {
+"rms": 0.42491166666666663,
+"onsets": 4.683333333333334,
+"bpm": 123.0,
+"centroid": 2214.93914044355
+},
+"arousal": 0.714
+},
+"tt_halloween_2026_5057": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.007,
+"romantic": 0.002,
+"cute": 0.0,
+"happy": 0.973,
+"energetic": 0.005,
+"tense": 0.0,
+"funny": 0.013,
+"chill": 0.0
+},
+"features": {
+"rms": 0.19456666666666667,
+"onsets": 2.85,
+"bpm": 123.0,
+"centroid": 3077.5577023094647
+},
+"arousal": 0.395
+},
+"tt_happy_halloween_2337": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.004,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.996,
+"chill": 0.0
+},
+"features": {
+"rms": 0.350675,
+"onsets": 4.9,
+"bpm": 117.5,
+"centroid": 2954.509962002161
+},
+"arousal": 0.711
+},
+"tt_spooky_scary_skeletons_0933": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.004,
+"tense": 0.0,
+"funny": 0.996,
+"chill": 0.0
+},
+"features": {
+"rms": 0.46280000000000004,
+"onsets": 3.183023872679045,
+"bpm": 129.2,
+"centroid": 2919.995670950056
+},
+"arousal": 0.68
+},
+"tt_hide_and_seek_sare_remix_3585": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.035,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.964,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3358966666666667,
+"onsets": 3.316666666666667,
+"bpm": 123.0,
+"centroid": 2782.7389302435877
+},
+"arousal": 0.546
+},
+"tt_spooky_8881": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.004,
+"cute": 0.0,
+"happy": 0.011,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.985,
+"chill": 0.0
+},
+"features": {
+"rms": 0.28199500000000005,
+"onsets": 3.75,
+"bpm": 123.0,
+"centroid": 728.5294576808014
+},
+"arousal": 0.407
+},
+"tt_spooky_7712": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.207,
+"tense": 0.008,
+"funny": 0.785,
+"chill": 0.0
+},
+"features": {
+"rms": 0.6987147058823528,
+"onsets": 3.896848137535817,
+"bpm": 129.2,
+"centroid": 2095.3726748818253
+},
+"arousal": 0.738
+},
+"tt_spooky_quiet_scary_atmosphere_piano_song_0738": {
+"clap": {
+"sad": 0.145,
+"emotional": 0.05,
+"romantic": 0.74,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.064
+},
+"features": {
+"rms": 0.09734606741573033,
+"onsets": 2.0408163265306123,
+"bpm": 69.8,
+"centroid": 503.05314518656644
+},
+"arousal": 0.079
+},
+"tt_spooky_2_9713": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.7516359999999999,
+"onsets": 5.9523809523809526,
+"bpm": 129.2,
+"centroid": 2410.0713050188338
+},
+"arousal": 0.892
+},
+"tt_the_screaming_walls_3376": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 1.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.23023623188405798,
+"onsets": 0.25296328418618097,
+"bpm": 80.7,
+"centroid": 804.0329768411849
+},
+"arousal": 0.137
+},
+"tt_nguoi_au_tien_4881": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.065,
+"romantic": 0.023,
+"cute": 0.0,
+"happy": 0.869,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.043,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2863966666666666,
+"onsets": 3.3,
+"bpm": 123.0,
+"centroid": 1840.5339859306373
+},
+"arousal": 0.41
+},
+"tt_glass_on_the_keys_3050": {
+"clap": {
+"sad": 0.002,
+"emotional": 0.005,
+"romantic": 0.989,
+"cute": 0.0,
+"happy": 0.002,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.001
+},
+"features": {
+"rms": 0.15341092896174863,
+"onsets": 1.9548954294763283,
+"bpm": 129.2,
+"centroid": 443.7292953952424
+},
+"arousal": 0.196
+},
+"tt_bankai_0594": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 1.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.6536016666666666,
+"onsets": 3.5833333333333335,
+"bpm": 83.4,
+"centroid": 1379.4003959467204
+},
+"arousal": 0.568
+},
+"tt_nhac_hoa_tam_trang_ng_thanh_quan_6728": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.049,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.95,
+"chill": 0.0
+},
+"features": {
+"rms": 0.41815288888888885,
+"onsets": 3.312157819153516,
+"bpm": 129.2,
+"centroid": 2753.7859277078946
+},
+"arousal": 0.633
+},
+"tt_nhac_hoa_tam_trang_dn_entertainment_4241": {
+"clap": {
+"sad": 0.238,
+"emotional": 0.003,
+"romantic": 0.759,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.09684569816643158,
+"onsets": 2.135381856022471,
+"bpm": 136.0,
+"centroid": 607.0365190262648
+},
+"arousal": 0.195
+},
+"tt_nhac_hoa_tam_trang_ng_thanh_quan_4120": {
+"clap": {
+"sad": 0.004,
+"emotional": 0.289,
+"romantic": 0.468,
+"cute": 0.0,
+"happy": 0.233,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.003,
+"chill": 0.004
+},
+"features": {
+"rms": 0.1960371246587807,
+"onsets": 1.7688003275556163,
+"bpm": 129.2,
+"centroid": 1668.2562785731511
+},
+"arousal": 0.261
+},
+"tt_nhac_hoa_tam_trang_banh_nam_5431": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.016,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.984,
+"chill": 0.0
+},
+"features": {
+"rms": 0.29547593984962406,
+"onsets": 3.800225309800976,
+"bpm": 143.6,
+"centroid": 1805.0678176532508
+},
+"arousal": 0.5
+},
+"tt_beat_way_up_3186": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.001,
+"romantic": 0.011,
+"cute": 0.0,
+"happy": 0.945,
+"energetic": 0.039,
+"tense": 0.0,
+"funny": 0.0,
+"chill": 0.003
+},
+"features": {
+"rms": 0.5844481481481482,
+"onsets": 4.533820840950639,
+"bpm": 92.3,
+"centroid": 1430.5507480086071
+},
+"arousal": 0.668
+},
+"tt_nhac_trung_douyin_remix_hvt_208_8360": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.163,
+"energetic": 0.001,
+"tense": 0.0,
+"funny": 0.836,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2090762711864407,
+"onsets": 5.141992942362628,
+"bpm": 99.4,
+"centroid": 1867.2515843761976
+},
+"arousal": 0.444
+},
+"tt_nguoi_nhin_thiep_meid_8193": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.3023,
+"onsets": 3.2952548330404214,
+"bpm": 107.7,
+"centroid": 1111.7622428397779
+},
+"arousal": 0.36
+},
+"tt_trang_ha_6040": {
+"clap": {
+"sad": 0.001,
+"emotional": 0.007,
+"romantic": 0.844,
+"cute": 0.0,
+"happy": 0.051,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.097,
+"chill": 0.0
+},
+"features": {
+"rms": 0.16281111111111107,
+"onsets": 2.2835900159320235,
+"bpm": 123.0,
+"centroid": 2863.371637150073
+},
+"arousal": 0.325
+},
+"tt_phan_bao_3815": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.448,
+"energetic": 0.291,
+"tense": 0.002,
+"funny": 0.259,
+"chill": 0.0
+},
+"features": {
+"rms": 0.39098494845360826,
+"onsets": 2.4941302467355935,
+"bpm": 123.0,
+"centroid": 1599.8557959379618
+},
+"arousal": 0.456
+},
+"tt_track_9520": {
+"clap": {
+"sad": 0.001,
+"emotional": 0.058,
+"romantic": 0.468,
+"cute": 0.0,
+"happy": 0.451,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.023,
+"chill": 0.0
+},
+"features": {
+"rms": 0.478592836999436,
+"onsets": 1.7000713296926058,
+"bpm": 129.2,
+"centroid": 1680.9450056279743
+},
+"arousal": 0.511
+},
+"tt_track_0850": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.012,
+"romantic": 0.011,
+"cute": 0.0,
+"happy": 0.68,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.296,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2696621666666667,
+"onsets": 1.2266053363998468,
+"bpm": 129.2,
+"centroid": 2033.8083773086294
+},
+"arousal": 0.335
+},
+"tt_nhac_trung_co_phong_4679": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.553,
+"energetic": 0.206,
+"tense": 0.0,
+"funny": 0.241,
+"chill": 0.0
+},
+"features": {
+"rms": 0.32809747530186606,
+"onsets": 2.8069251145161056,
+"bpm": 112.3,
+"centroid": 2257.3652436580414
+},
+"arousal": 0.428
+},
+"tt_nhac_trung_co_phong_6693": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.039,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.961,
+"chill": 0.0
+},
+"features": {
+"rms": 0.2365370762052877,
+"onsets": 3.331747379288684,
+"bpm": 129.2,
+"centroid": 2746.596961461426
+},
+"arousal": 0.474
+},
+"tt_nhac_trung_co_phong_y_lac_truyen_phuong_7240": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.002,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.018,
+"energetic": 0.0,
+"tense": 0.002,
+"funny": 0.978,
+"chill": 0.0
+},
+"features": {
+"rms": 0.22560176470588236,
+"onsets": 0.8865664631282293,
+"bpm": 136.0,
+"centroid": 2315.4900495055103
+},
+"arousal": 0.317
+},
+"tt_nhac_trung_co_phong_kxtie_8289": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.0,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 1.0,
+"chill": 0.0
+},
+"features": {
+"rms": 0.16345833333333332,
+"onsets": 5.493630573248407,
+"bpm": 152.0,
+"centroid": 2203.0897844702513
+},
+"arousal": 0.559
+},
+"tt_nhac_trung_co_phong_tvd_6786": {
+"clap": {
+"sad": 0.0,
+"emotional": 0.0,
+"romantic": 0.0,
+"cute": 0.0,
+"happy": 0.023,
+"energetic": 0.0,
+"tense": 0.0,
+"funny": 0.976,
+"chill": 0.0
+},
+"features": {
+"rms": 0.24084176280572217,
+"onsets": 2.249907715023994,
+"bpm": 136.0,
+"centroid": 1828.5823502450235
+},
+"arousal": 0.33
+}
+}

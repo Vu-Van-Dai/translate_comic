@@ -186,6 +186,95 @@ erases those with Content-Aware Fill and sets the replacement in a group
   which no longer exists, and matching pixels by that colour could recolour
   art.
 
+#### The SFX's look: the effect stack (2026-11-18)
+
+`sfx_profile.read` reads the original as Photoshop effects, outward from the
+letters' fill (`sfx.profile_core`), one 1-px ring at a time: up to **three
+stacked strokes**, a **glow** (with Spread, and a colour that may change
+along the word), a **drop shadow** with its direction, and a **fill** that is
+flat, a linear gradient at any angle, radial, or texture. Over artwork the
+word is read part by part against its own surroundings. The reading is then
+redrawn over the original letters and compared with the page: that is its
+`confidence`. At `PROFILE_MIN` (0.6) or above it is used (`SfxLayer.fx`);
+below, the older single-ring reading (`sfx_style.effects`) stands.
+
+The build script sets the whole stack in **one** `layerEffects` call (each
+call replaces all effects): strokes in Photoshop's own multi-stroke list
+(`frameFXMulti`), innermost on top, so a white-then-black outline is two
+editable strokes; a one-colour glow as Outer Glow; a glow that changes colour
+along the word as a **glow layer** behind the word (a copy of it as a Smart
+Object, swollen by a stroke, an editable Gaussian Blur Smart Filter, a
+gradient overlay) -- retyping the word means retyping it there too.
+
+Known limits: a coloured word with no outline (a pink "STARTLED!") is not
+found as letters, the same blind spot as the older reading -- it falls back;
+letters thinner than ~3 px cannot be checked and fall back; a texture fill is
+set flat with a note. Measured (2026-11-18): 32 of 55 SFX on Destined ch.50/60
+read confidently, all correct by eye; 6 of 20 on Kimigazer ch.1 (thin
+black-and-white hand lettering falls back). Tests: `tests/test_sfx_profile.py`.
+
+#### Letters along a curve (2026-11-19)
+
+A word whose letters bend, climb or swell (`sfx_path`: off a straight line
+by 0.45 letter heights, turning 20 degrees, or growing 1.4x along the word)
+is set **one text layer per letter** in a group: each on a curve fitted
+through the original letters' centres, turned with it, as tall as the
+original's letters at that point, spaced by its own width; the effect stack
+sits on the group, so touching letters share one outline. A Vietnamese word
+shorter than the original grows up to 25% and spreads up to half a letter
+apart; one that would need letters under 60% of the original's size falls
+back to the single straight layer. Only **one word on one line** qualifies --
+evenly spaced letters, no jumps, no sharp turns, the curve within 0.3 letter
+heights of them -- so captions of several lines, separate "TAP"s and burst
+marks beside a word never chain into a zigzag. Measured: 2 of 153 Kimigazer
+SFX (BASHFUL, WHOOSH) and 0 of 102 Destined SFX take a curve. A column that
+bends keeps its letters upright. An item with an operator's `offset`, `scale`
+or `parts` keeps its hand placement. Tests: `tests/test_sfx_path.py`.
+
+#### The SFX bench: score a change before it ships (2026-11-19)
+
+`python scripts/sfx_bench.py run` scores the SFX reading on 41 real SFX in
+`tests/fixtures/sfx_bench/` (My Insatiable Demon, Destined, Kimigazer, Xiao
+Gou, and the operator's three examples). Each case holds a crop of the
+original, the detector mask and the SFX answer's measuring options, so
+today's `measure` + `profile_core` + `sfx_profile.read` + `sfx_path` run on it
+as a PSD build would. `cases.yaml` labels by eye what a letterer would
+recreate: fill (kind and colour), outlines inner to outer, glow, shadow,
+curve. Per case it prints the facts got wrong, the colour error, the redraw
+check and, for a curve, how far the letters sit from it.
+
+`tests/test_sfx_bench.py` fails when any case gets worse than
+`baseline.json`; after a change that improves cases, run
+`python scripts/sfx_bench.py run --accept` to raise the baseline.
+`--sheet PATH` writes source | letters found | redraw, with the labelled and
+the read look, for the operator to rate. Add a case with
+`python scripts/sfx_bench.py capture SERIES CH pNNN_rNN NAME`, then label it
+in `cases.yaml` -- capture **before** the chapter's workspace is cleaned up.
+
+What it found and fixed the same day (9 -> 20 of 41 cases fully right):
+
+- **Black letters read as white letters.** `_letter_colours` called the
+  thicker colour the ink, and a white outline drawn wider than the strokes
+  (GRIN, CREAK, 嘘) won. The ink is now the colour that meets the background
+  *less* -- the outline lies between ink and art -- with a colour of few
+  pixels taken as counters (the hole of an O) and thickness only as the
+  tie-break. 31 of 36 ink colours right, thickness alone 23.
+- **Solid letters read as texture** (then set plain with a note) from a few
+  specks caught in the fill: texture now needs 15% of the fill far off its
+  colour (`TEXTURE_SHARE`; solid fills had up to 9%, hatching 23%).
+- **The white outline on a white page was dropped** by the effect reading --
+  it draws nothing on the page, so the rings cannot see it -- while the older
+  reading kept it. `sfx.read_profile` passes the letter finder's outline
+  colour to `sfx_profile.read`, which keeps it at the clearance the art
+  leaves around the letters.
+
+Still open (the bench names them): coloured letters that are neither the
+darkest nor the lightest colour (blue, pink, orange words; a grey fill inside
+a black outline) are not found as letters; a coloured outline around dark
+letters on a white page (cyan, green) is missed for the same reason; curves
+the letters clearly follow but the finder cut short (LANDING, ANGRY~, the
+ribbon).
+
 ### Watermarks that cannot be erased: cover them with our logo
 
 A translucent watermark laid over linework (Kimigazer's rainbow + eggplant,

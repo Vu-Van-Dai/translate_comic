@@ -277,6 +277,15 @@ def plan_chapter(
     sfx_answers = load_response(paths, published=clean == "published")
     ink_rule = series_ink_rule(SeriesPaths(paths.series).fonts_file)
     sfx_font = font_info(font_file(fonts_dir, SFX_FONT)).postscript
+    # SFX faces by sound type (Phase 5); a face missing from assets is skipped.
+    from comic.typesetting.render import sound_styles
+
+    sounds, sound_problems = {}, []
+    for name, spec in sound_styles(SeriesPaths(paths.series).fonts_file).items():
+        try:
+            sounds[name] = (font_info(font_file(fonts_dir, spec["font"])).postscript, spec["uppercase"])
+        except Exception as exc:  # noqa: BLE001 - a bad entry must not stop the build
+            sound_problems.append(f"sound {name}: font {spec['font']} unusable ({exc})")
     # Notes on difficult SFX read like the series' caption boxes.
     caption_style = styles.get(TextKind.CAPTION) or styles[TextKind.DIALOGUE]
     note_file = font_file(fonts_dir, caption_style.sentence_font or caption_style.font)
@@ -285,7 +294,7 @@ def plan_chapter(
     out_dir.mkdir(parents=True, exist_ok=True)
 
     plans: list[PagePlan] = []
-    notes: list[str] = []
+    notes: list[str] = list(sound_problems)
     deferred: list = []
     for record in state.pages:
         # A page held with --cleanup gets its PSD too (cleaned, no text): the
@@ -486,6 +495,7 @@ def plan_chapter(
                        for i in sfx_answers.values() if i.font},
                 note_font=note_font, note_font_file=str(note_file),
                 occupied=lettering,
+                sounds=sounds,
             )
             page_plan.sfx = to_script(layers)
             fill |= erase

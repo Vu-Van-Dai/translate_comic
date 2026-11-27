@@ -24,6 +24,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from comic.paths import project_root
+from comic.video.camera import Move, at, plan_move
 from comic.video.music import ffmpeg
 from comic.video.schemas import (
     FPS, HEIGHT, WIDTH, Effect, Fit, Motion, Shot, TextAnim, TextPos, TextRole, Transition,
@@ -47,38 +48,11 @@ def ease_out(p: float) -> float:
 
 
 # -- the camera -------------------------------------------------------------
-
-def camera(motion: Motion, strength: float, t: float, dur: float, seed: int) -> tuple[float, float, float]:
-    """(zoom >= 1, dx, dy) at ``t`` seconds into a shot; dx/dy in -1..1 of the slack."""
-    p = t / dur if dur else 1.0
-    s = strength
-    if motion is Motion.STATIC:
-        return 1.0, 0.0, 0.0
-    if motion is Motion.ZOOM_IN:
-        return 1.0 + 0.22 * s * ease(p), 0.0, 0.0
-    if motion is Motion.ZOOM_OUT:
-        return 1.0 + 0.22 * s * (1 - ease(p)), 0.0, 0.0
-    room = 1.0 + 0.12 + 0.18 * s
-    if motion is Motion.PAN_LEFT:
-        return room, -1 + 2 * ease(p), 0.0
-    if motion is Motion.PAN_RIGHT:
-        return room, 1 - 2 * ease(p), 0.0
-    if motion is Motion.PAN_DOWN:
-        return room, 0.0, -1 + 2 * ease(p)
-    if motion is Motion.PAN_UP:
-        return room, 0.0, 1 - 2 * ease(p)
-    if motion is Motion.PUNCH:
-        land = ease_out(t / 0.2)
-        return 1.0 + (0.12 + 0.3 * s) * land + 0.03 * ease(p), 0.0, 0.0
-    if motion is Motion.SHAKE:
-        decay = math.exp(-t / 0.6) * (0.35 + 0.65 * s)
-        rng = np.random.default_rng(seed + int(t * FPS))
-        return 1.12, float(rng.uniform(-1, 1) * decay), float(rng.uniform(-1, 1) * decay)
-    if motion is Motion.DRIFT:
-        return (1.06 + 0.04 * s * math.sin(math.pi * p), 0.35 * s * math.sin(2 * math.pi * p * 0.5),
-                0.2 * s * math.sin(2 * math.pi * p * 0.35 + 1.0))
-    return 1.0, 0.0, 0.0
-
+# A shot's motion is planned once (``camera.plan_move``) from what is in the
+# picture (``framing``) and followed frame by frame (``camera.at``): eased,
+# speed-limited, a shake that oscillates smoothly and settles. The old
+# per-frame camera drew a new random offset every frame and punched 12-42%
+# in 0.2 s (the operator, 2026-11-23).
 
 # -- looks ------------------------------------------------------------------
 
@@ -227,6 +201,10 @@ class Prepared:
     size: tuple[int, int] = (WIDTH, HEIGHT)
     #: Split screen: the image drawn in the bottom half (this one is the top).
     partner: "Prepared | None" = None
+    #: The shot's planned camera move, in crop pixels; ``scale`` = work px per crop px.
+    move: Move | None = None
+    scale: float = 1.0
+    crop_size: tuple[int, int] = (1, 1)
 
 
 def prepare(shot: Shot, image_path: Path, box: tuple[int, int, int, int], start: float, seconds: float,
@@ -239,6 +217,12 @@ def prepare(shot: Shot, image_path: Path, box: tuple[int, int, int, int], start:
         x1, y1 = max(x1, shot.crop.x1), max(y1, shot.crop.y1)
         x2, y2 = min(x2, shot.crop.x2), min(y2, shot.crop.y2)
     crop = src.crop((x1, y1, x2, y2))
+    try:
+        from comic.video.framing import subjects as find_subjects
+
+        found = find_subjects(image_path).within(x1, y1, x2, y2)
+    except Exception:  # noqa: BLE001 - no detector: frame the middle, as before
+        found = None
     effects = set(plan_effects) | set(shot.effects)
     crop = static_looks(crop, effects)
     aspect = crop.width / crop.height
@@ -254,7 +238,8 @@ def prepare(shot: Shot, image_path: Path, box: tuple[int, int, int, int], start:
         work = crop.resize((round(crop.width * k), round(crop.height * k)), Image.LANCZOS)
         work = work.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
         prep = Prepared(shot, start, seconds, fit, work, (vw * k, vh * k), effects=effects, seed=index * 997,
-                        size=size)
+                        size=size, scale=k, crop_size=crop.size)
+        prep.move = plan_move(shot.motion, shot.strength, seconds, crop.size, (vw, vh), found, index * 997)
     else:
         fill = 1.0 if background != "blur" else 0.94
         k = min(W * fill / crop.width, H * (0.86 if background != "blur" else 0.7) / crop.height) * 1.25
@@ -272,7 +257,9 @@ def prepare(shot: Shot, image_path: Path, box: tuple[int, int, int, int], start:
         else:
             bg = Image.new("RGB", (W, H), (255, 255, 255) if background == "white" else (0, 0, 0))
         prep = Prepared(shot, start, seconds, fit, work, (0, 0), bg=bg, effects=effects, seed=index * 997,
-                        bg_kind=background, size=size)
+                        bg_kind=background, size=size, scale=k, crop_size=crop.size)
+        prep.move = plan_move(shot.motion, shot.strength, seconds, crop.size, crop.size, found, index * 997,
+                              contain=True)
 
     if shot.text:
         prep.text_font = text_font
@@ -294,23 +281,29 @@ def draw_shot(p: Prepared, t: float) -> Image.Image:
 
 def _draw_one(p: Prepared, t: float) -> Image.Image:
     W, H = p.size
-    zoom, dx, dy = camera(p.shot.motion, p.shot.strength, t, p.seconds, p.seed)
+    zoom, cx, cy, sx, sy = at(p.move, t)
+    cw, ch = p.crop_size
     if p.fit is Fit.COVER:
-        W0, H0 = p.work.size
-        vw, vh = p.view[0] / zoom, p.view[1] / zoom
-        sx, sy = (W0 - vw) / 2, (H0 - vh) / 2          # slack each side
-        cx, cy = W0 / 2 + dx * sx, H0 / 2 + dy * sy
-        left = min(max(cx - vw / 2, 0), W0 - vw)
-        top = min(max(cy - vh / 2, 0), H0 - vh)
-        return p.work.transform((W, H), Image.EXTENT, (left, top, left + vw, top + vh), Image.BILINEAR)
+        k = p.scale
+        vw, vh = p.view[0] / k / zoom, p.view[1] / k / zoom       # crop px
+        cx, cy = cx + sx * vw, cy + sy * vh
+        left = min(max(cx - vw / 2, 0.0), max(0.0, cw - vw))
+        top = min(max(cy - vh / 2, 0.0), max(0.0, ch - vh))
+        return p.work.transform((W, H), Image.EXTENT, (left * k, top * k, (left + vw) * k, (top + vh) * k),
+                                Image.BILINEAR)
     frame = p.bg.copy()
     fw, fh = p.work.size
-    k = zoom / 1.25
-    size = (max(1, round(fw * k)), max(1, round(fh * k)))
+    base = (fw / 1.25, fh / 1.25)                     # the foreground's size at zoom 1
+    size = (max(1, round(base[0] * zoom)), max(1, round(base[1] * zoom)))
+    lift = 40 if p.bg_kind == "blur" else 0
+    ox0, oy0 = (W - base[0]) / 2, (H - base[1]) / 2 - lift
+    # The move's centre stays where its first position was drawn: the zoom
+    # closes in on it, and a travelling centre slides the picture the other way.
+    c0x, c0y = p.move.centre0
+    x = ox0 + (c0x * base[0] - cx * size[0]) / cw + sx * W
+    y = oy0 + (c0y * base[1] - cy * size[1]) / ch + sy * H
     fg = p.work.resize(size, Image.BILINEAR)
-    x = (W - size[0]) // 2 + round(dx * 60)
-    y = (H - size[1]) // 2 + round(dy * 60) - (40 if p.bg_kind == "blur" else 0)
-    frame.paste(fg, (x, y))
+    frame.paste(fg, (round(x), round(y)))
     return frame
 
 
@@ -415,10 +408,10 @@ def blend(kind: Transition, a: Image.Image, b: Image.Image, q: float, seed: int)
         out.paste(b, (off, 0))
         return out
     if kind is Transition.ZOOM_BLUR:
-        src, z = (a, 1 + 0.5 * q) if q < 0.5 else (b, 1 + 0.5 * (1 - q))
+        src, z = (a, 1 + 0.25 * q) if q < 0.5 else (b, 1 + 0.25 * (1 - q))
         w, h = round(WIDTH / z), round(HEIGHT / z)
         im = src.crop(((WIDTH - w) // 2, (HEIGHT - h) // 2, (WIDTH + w) // 2, (HEIGHT + h) // 2)).resize((WIDTH, HEIGHT))
-        return im.filter(ImageFilter.GaussianBlur(12 * math.sin(math.pi * q)))
+        return im.filter(ImageFilter.GaussianBlur(9 * math.sin(math.pi * q)))
     if kind is Transition.GLITCH:
         src = a if q < 0.5 else b
         arr = np.asarray(src).copy()

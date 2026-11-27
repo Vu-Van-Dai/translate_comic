@@ -199,6 +199,223 @@ function sfxFx(s, strokePx){
   executeAction(cTID('setd'),d,DialogModes.NO);
 }
 
+// ---- The full effect stack read by sfx_profile (Phase 2/3, 2026-11-18) ----
+// All effects go in ONE layerEffects set: each set replaces the layer's
+// effects, so setting them one call at a time keeps only the last. Strokes go
+// in Photoshop's own multi-stroke list (frameFXMulti), innermost first and on
+// top, each as wide as itself plus everything inside it, so a white-then-black
+// double outline stays two editable strokes in the Layer Style dialog.
+function fxOn(d){ d.putBoolean(cTID('enab'),true); d.putBoolean(sTID('present'),true); d.putBoolean(sTID('showInDialog'),true); }
+function gradDesc(c1, c2){
+  var grad=new ActionDescriptor();
+  grad.putString(cTID('Nm  '),'SFX');
+  grad.putEnumerated(cTID('GrdF'),cTID('GrdF'),cTID('CstS'));
+  grad.putDouble(cTID('Intr'),4096);
+  var clrs=new ActionList(), trns=new ActionList(), stops=[[c1,0],[c2,4096]];
+  for(var q=0;q<2;q++){
+    var cs=new ActionDescriptor();
+    cs.putObject(cTID('Clr '),cTID('RGBC'),rgbDesc(stops[q][0]));
+    cs.putEnumerated(cTID('Type'),cTID('Clry'),cTID('UsrS'));
+    cs.putInteger(cTID('Lctn'),stops[q][1]); cs.putInteger(cTID('Mdpn'),50);
+    clrs.putObject(cTID('Clrt'),cs);
+    var ts=new ActionDescriptor();
+    ts.putUnitDouble(cTID('Opct'),cTID('#Prc'),100);
+    ts.putInteger(cTID('Lctn'),stops[q][1]); ts.putInteger(cTID('Mdpn'),50);
+    trns.putObject(cTID('TrnS'),ts);
+  }
+  grad.putList(cTID('Clrs'),clrs); grad.putList(cTID('Trns'),trns);
+  return grad;
+}
+// A gradient overlay. ``angle`` is measured as the page is (degrees, y down,
+// from c1 towards c2); Photoshop measures with y up, so it is negated.
+function gradientOverlay(c1, c2, angle, radial){
+  var g=new ActionDescriptor(); fxOn(g);
+  g.putEnumerated(cTID('Md  '),cTID('BlnM'),cTID('Nrml'));
+  g.putUnitDouble(cTID('Opct'),cTID('#Prc'),100);
+  g.putObject(cTID('Grad'),cTID('Grdn'),gradDesc(c1,c2));
+  g.putUnitDouble(cTID('Angl'),cTID('#Ang'),radial ? 90 : -angle);
+  g.putEnumerated(cTID('Type'),cTID('GrdT'),radial ? cTID('Rdl ') : cTID('Lnr '));
+  g.putBoolean(cTID('Rvrs'),false); g.putBoolean(cTID('Algn'),true);
+  g.putUnitDouble(cTID('Scl '),cTID('#Prc'),100);
+  return g;
+}
+function strokeDesc(c, size){
+  var st=new ActionDescriptor(); fxOn(st);
+  st.putEnumerated(cTID('Styl'),cTID('FStl'),cTID('OutF'));
+  st.putEnumerated(cTID('PntT'),cTID('FrFl'),cTID('SClr'));
+  st.putEnumerated(cTID('Md  '),cTID('BlnM'),cTID('Nrml'));
+  st.putUnitDouble(cTID('Opct'),cTID('#Prc'),100);
+  st.putUnitDouble(cTID('Sz  '),cTID('#Pxl'),Math.max(1,Math.round(size)));
+  st.putObject(cTID('Clr '),cTID('RGBC'),rgbDesc(c));
+  return st;
+}
+function setEffects(fx){
+  var d=new ActionDescriptor(), ref=new ActionReference();
+  ref.putProperty(cTID('Prpr'),cTID('Lefx'));
+  ref.putEnumerated(cTID('Lyr '),cTID('Ordn'),cTID('Trgt'));
+  d.putReference(cTID('null'),ref);
+  d.putObject(cTID('T   '),cTID('Lefx'),fx);
+  executeAction(cTID('setd'),d,DialogModes.NO);
+}
+function outlineOf(F){ var t=0; for(var i=0;i<F.strokes.length;i++) t+=F.strokes[i][1]; return t; }
+function sfxFx2(F){
+  var fx=new ActionDescriptor(); fx.putUnitDouble(cTID('Scl '),cTID('#Prc'),100);
+  var any=false, total=0;
+  if(F.strokes.length){
+    var list=new ActionList();
+    for(var i=0;i<F.strokes.length;i++){
+      total+=F.strokes[i][1];
+      list.putObject(cTID('FrFX'),strokeDesc(F.strokes[i][0], total));
+    }
+    fx.putList(sTID('frameFXMulti'),list); any=true;
+  }
+  // One-colour glow on the layer itself; a glow that changes colour along the
+  // word goes on its own layer behind (glowUnderlay).
+  if(F.glow && !F.glow.colour2){
+    var g=new ActionDescriptor(); fxOn(g);
+    g.putEnumerated(cTID('Md  '),cTID('BlnM'),cTID('Nrml'));
+    g.putObject(cTID('Clr '),cTID('RGBC'),rgbDesc(F.glow.colour));
+    g.putUnitDouble(cTID('Opct'),cTID('#Prc'),100);
+    g.putEnumerated(cTID('GlwT'),cTID('BETE'),cTID('SfBL'));
+    g.putUnitDouble(cTID('Ckmt'),cTID('#Prc'),Math.round(100*Math.min(0.9,F.glow.spread||0)));
+    g.putUnitDouble(cTID('blur'),cTID('#Pxl'),Math.round(total+F.glow.size));
+    g.putUnitDouble(cTID('Nose'),cTID('#Prc'),0);
+    g.putUnitDouble(cTID('Inpr'),cTID('#Prc'),50);
+    fx.putObject(cTID('OrGl'),cTID('OrGl'),g); any=true;
+  }
+  if(F.shadow){
+    var sh=new ActionDescriptor(); fxOn(sh);
+    sh.putEnumerated(cTID('Md  '),cTID('BlnM'),cTID('Nrml'));
+    sh.putObject(cTID('Clr '),cTID('RGBC'),rgbDesc(F.shadow.colour));
+    sh.putUnitDouble(cTID('Opct'),cTID('#Prc'),100);
+    sh.putBoolean(cTID('uglg'),false);
+    sh.putUnitDouble(cTID('lagl'),cTID('#Ang'),Math.atan2(F.shadow.dy,-F.shadow.dx)*180/Math.PI);
+    sh.putUnitDouble(cTID('Dstn'),cTID('#Pxl'),Math.round(Math.sqrt(F.shadow.dx*F.shadow.dx+F.shadow.dy*F.shadow.dy)));
+    // Full spread at the strokes' width: the shadow is the stroked word's shape.
+    sh.putUnitDouble(cTID('Ckmt'),cTID('#Prc'),100);
+    sh.putUnitDouble(cTID('blur'),cTID('#Pxl'),Math.max(1,Math.round(total)));
+    fx.putObject(cTID('DrSh'),cTID('DrSh'),sh); any=true;
+  }
+  var f=F.fill;
+  if((f.kind=='linear' || f.kind=='radial') && f.colour2){
+    fx.putObject(cTID('GrFl'),cTID('GrFl'),gradientOverlay(f.colour, f.colour2, f.angle, f.kind=='radial')); any=true;
+  }
+  if(any) setEffects(fx);
+}
+// A glow whose colour changes along the word (生遠: blue above, pink below).
+// Photoshop's Outer Glow cannot: its gradient runs outward from the letters.
+// So: a copy of the word behind it, its letters swollen by a stroke, made a
+// Smart Object (the text stays editable inside), blurred by an editable Smart
+// Filter and coloured by a gradient overlay along the word.
+function glowUnderlay(doc, lay, F){
+  var g=F.glow, core=outlineOf(F);
+  var u=lay.duplicate(); u.move(lay, ElementPlacement.PLACEAFTER);
+  u.name='Glow '+lay.name.replace(/^SFX /,'');
+  doc.activeLayer=u;
+  var fx=new ActionDescriptor(); fx.putUnitDouble(cTID('Scl '),cTID('#Prc'),100);
+  var list=new ActionList();
+  list.putObject(cTID('FrFX'),strokeDesc([255,255,255], core+Math.max(2,g.size*Math.max(0.3,g.spread||0))));
+  fx.putList(sTID('frameFXMulti'),list);
+  setEffects(fx);
+  executeAction(sTID('newPlacedLayer'), undefined, DialogModes.NO);
+  var b=new ActionDescriptor();
+  b.putUnitDouble(cTID('Rds '),cTID('#Pxl'),Math.max(1,g.size*(1-Math.min(0.9,g.spread||0))*0.45));
+  executeAction(cTID('GsnB'),b,DialogModes.NO);
+  var fx2=new ActionDescriptor(); fx2.putUnitDouble(cTID('Scl '),cTID('#Prc'),100);
+  fx2.putObject(cTID('GrFl'),cTID('GrFl'),gradientOverlay(g.colour, g.colour2, g.angle, false));
+  setEffects(fx2);
+  doc.activeLayer=lay;
+}
+
+// ---- Letters along a curve (Phase 4, 2026-11-19; sfx_path.py) ----
+// One text layer per letter in a group, each on the curve, turned to it and
+// as tall as the original's letters at that point, spaced by its own width.
+// The effects go on the group, so overlapping letters share one outline.
+function pathCum(P){ var c=[0]; for(var i=1;i<P.points.length;i++){ var a=P.points[i-1], b=P.points[i]; c.push(c[i-1]+Math.sqrt((b[0]-a[0])*(b[0]-a[0])+(b[1]-a[1])*(b[1]-a[1]))); } return c; }
+function pathAt(P, cum, d){
+  var L=cum[cum.length-1]; d=Math.max(0,Math.min(L,d));
+  var i=1; while(i<cum.length-1 && cum[i]<d) i++;
+  var a=P.points[i-1], b=P.points[i], seg=Math.max(1e-6,cum[i]-cum[i-1]), t=(d-cum[i-1])/seg;
+  return {x:a[0]+(b[0]-a[0])*t, y:a[1]+(b[1]-a[1])*t, h:P.heights[i-1]+(P.heights[i]-P.heights[i-1])*t,
+          ang:Math.atan2(b[1]-a[1], b[0]-a[0])*180/Math.PI};
+}
+function addSfxOnPath(doc, group, s){
+  var P=s.path, cum=pathCum(P), L=cum[cum.length-1];
+  var g=group.layerSets.add(); g.name='SFX '+s.region_id+'  '+s.text.replace(/[\r\n]+/g,' ');
+  var items=[];
+  for(var i=0;i<s.chars.length;i++){
+    var ch=s.chars[i][0], plain=s.chars[i][1];
+    if(ch==' '){ items.push({space:true}); continue; }
+    var lay=g.artLayers.add(); lay.kind=LayerKind.TEXT; lay.name=ch;
+    var ti=lay.textItem; ti.kind=TextType.POINTTEXT; ti.font=s.font; ti.size=px(100);
+    ti.justification=Justification.CENTER; ti.antiAliasMethod=AntiAlias.SMOOTH; ti.color=rgb(s.colour);
+    ti.position=[px(P.points[0][0]),px(P.points[0][1])];
+    ti.contents=plain; var b=lay.bounds; var h0=b[3].as('px')-b[1].as('px');
+    ti.contents=ch; b=lay.bounds; var w0=b[2].as('px')-b[0].as('px'), hf=b[3].as('px')-b[1].as('px');
+    if(!(h0>0 && w0>0)){ lay.remove(); continue; }
+    items.push({lay:lay, h0:h0, w0:w0, hf:hf});
+  }
+  if(!items.length){ g.remove(); return false; }
+  // Lay out twice: the sizes depend on where each letter falls, and where it
+  // falls on the sizes before it. Then fit the whole run to the curve.
+  // ``extra``: added between letters so the word spans the curve the way the
+  // original's letters are spread along it.
+  var k=1.0, run=0, extra=0;
+  function layout(){
+    var d=0, out=[], n=0;
+    for(var i=0;i<items.length;i++){
+      var it=items[i], at=pathAt(P,cum,d), H=at.h*k;
+      var column=Math.abs(at.ang)>45;
+      if(n) d+=extra;
+      if(it.space){ var sp=0.35*H; out.push({d:d+sp/2, ext:sp}); d+=sp; n++; continue; }
+      var sc=H/it.h0, ext=(column ? it.hf : it.w0)*sc, gap=0.06*H;
+      out.push({d:d+ext/2, ext:ext, sc:sc}); d+=ext+gap; n++;
+    }
+    run=d; return out;
+  }
+  var pos=layout();
+  for(var pass=0;pass<4 && run>L*1.01;pass++){
+    k*=L/Math.max(run,1);
+    pos=layout();
+  }
+  // A word much longer than the original's cannot follow its curve at a
+  // readable size: one straight layer sets it better (back in addSfx).
+  if(k<0.6 || run>L*1.05){ g.remove(); return false; }
+  if(run<L){
+    // A shorter word than the original: a little bigger first, as a letterer
+    // would set it, then spread -- never further apart than half a letter --
+    // and what is left over is centred.
+    k*=Math.min(1.25, L/Math.max(run,1));
+    pos=layout();
+    if(run<L && items.length>1){
+      var meanH=0; for(var i=0;i<pos.length;i++) meanH+=pathAt(P,cum,pos[i].d).h*k; meanH/=pos.length;
+      extra=Math.min((L-run)/(items.length-1), 0.5*meanH);
+      pos=layout();
+    }
+  }
+  var lead=Math.max(0,(L-run)/2);
+  for(var i=0;i<items.length;i++){
+    var it=items[i], p=pos[i];
+    if(it.space) continue;
+    var at=pathAt(P,cum,lead+p.d), turn=at.ang;
+    if(turn>45) turn-=90; else if(turn<-45) turn+=90;   // a column keeps its letters upright
+    var lay=it.lay;
+    var sc=(pathAt(P,cum,lead+p.d).h*k)/it.h0;
+    lay.resize(sc*100, sc*100, AnchorPosition.MIDDLECENTER);
+    if(turn) lay.rotate(turn, AnchorPosition.MIDDLECENTER);
+    var b=lay.bounds;
+    lay.translate(px(at.x-(b[0].as('px')+b[2].as('px'))/2), px(at.y-(b[1].as('px')+b[3].as('px'))/2));
+  }
+  doc.activeLayer=g;
+  if(s.fx){
+    sfxFx2(s.fx);
+    if(s.fx.glow && s.fx.glow.colour2) glowUnderlay(doc, g, s.fx);
+  } else {
+    sfxFx(s, s.stroke_ratio>0 ? Math.max(1,Math.round(Math.min(s.width,s.height)*s.stroke_ratio)) : 0);
+  }
+  return true;
+}
+
 // A vertical SFX: one letter per line, each line moved along by tabs to give
 // the column its lean (the operator's method, 2026-11-09). Returns the angle
 // to turn the layer by when the lean is finer than one tab.
@@ -239,6 +456,7 @@ function contentAwareFill(doc, layer, maskPath){
 }
 
 function addSfx(doc, group, s){
+  if(s.path && s.chars && s.chars.length && addSfxOnPath(doc, group, s)) return;
   var lay=group.artLayers.add();
   lay.kind=LayerKind.TEXT;
   lay.name='SFX '+s.region_id+'  '+s.text;
@@ -276,6 +494,11 @@ function addSfx(doc, group, s){
   b=lay.bounds;
   lay.translate(px(s.cx-(b[0].as('px')+b[2].as('px'))/2), px(s.cy-(b[1].as('px')+b[3].as('px'))/2));
   doc.activeLayer=lay;
+  if(s.fx){
+    sfxFx2(s.fx);
+    if(s.fx.glow && s.fx.glow.colour2) glowUnderlay(doc, lay, s.fx);
+    return;
+  }
   sfxFx(s, s.stroke_ratio>0 ? Math.max(1,Math.round(Math.min(s.width,s.height)*s.stroke_ratio)) : 0);
 }
 

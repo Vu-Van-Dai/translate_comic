@@ -43,6 +43,11 @@ SFX_DILATION = 6
 #: Below this contrast between the letters and the ring around them, the
 #: original has no outline worth reproducing.
 OUTLINE_CONTRAST = 80
+#: Ink or outline (``_letter_colours``): a colour with fewer pixels than this
+#: share of the other's inside the lettering is the letters' counters.
+COUNTER_SHARE = 0.15
+#: ... and a difference in background contact below this is a tie.
+CONTACT_MARGIN = 0.1
 #: How far past the letters to erase, to take a light outline with them.
 SFX_HALO = 6
 #: An SFX set at a steeper angle than this is treated as vertical and skipped.
@@ -147,6 +152,11 @@ class SfxItem(BaseModel):
     #: "TRY THIS ONE TOO.", white with a dark outline), which a bubble fill
     #: would smear over the faces around it.
     font: str | None = None
+    #: The kind of sound (``sounds:`` in fonts.yaml: impact, explosion,
+    #: rumble, slash, motion, small, long, pop, soft, glow, heavy), which
+    #: picks the face when ``font`` is not given. Unset, it is picked from the
+    #: word (``sfx_sound.pick``); "none" keeps the series' default SFX face.
+    sound: str | None = None
     #: Force the outline on or off; by default it follows the original.
     #: Typed text (a phone screen) has none, whatever the series' rule.
     outline: bool | None = None
@@ -254,11 +264,102 @@ class SfxLayer:
     #: A gradient fill, top colour to bottom colour (both set, or neither).
     gradient_top: tuple[int, int, int] | None = None
     gradient_bottom: tuple[int, int, int] | None = None
+    #: The full effect stack read by ``sfx_profile`` (Phase 2, 2026-11-18), as
+    #: the build script takes it -- see ``profile_fx``. When set it replaces
+    #: the single-stroke fields above (``stroke_*``, ``stroke2_*``, ``glow_*``,
+    #: ``shadow_*``, ``gradient_*``), which stay for older answers.
+    fx: dict | None = None
+    #: The curve the original's letters run along (``sfx_path.fit``), when they
+    #: bend, step or swell (Phase 4, 2026-11-19). With it the build script sets
+    #: one layer per letter along the curve instead of one straight layer.
+    path: dict | None = None
+    #: ``text``'s letters, each with its bare form for sizing: [[letter, bare]].
+    chars: list | None = None
+
+
+def curve_fields(image: np.ndarray, m: dict, text: str, within: np.ndarray | None = None) -> dict:
+    """``path`` and ``chars`` for an SFX whose letters bend, or {} when they stand straight."""
+    import unicodedata
+
+    from comic.photoshop.sfx_path import path_of
+
+    letters = [c for c in unicodedata.normalize("NFC", text.replace("\n", " ")).strip()]
+    if sum(1 for c in letters if not c.isspace()) < 2:
+        return {}
+    core = profile_core(image, m)
+    if within is not None:
+        core = core & within
+    path = path_of(core)
+    if path is None:
+        return {}
+    chars = [[" ", " "] if c.isspace() else [c, plain_letters(c) or c] for c in letters]
+    return {"path": path, "chars": chars}
+
+
+#: A profile below this confidence is not trusted; the old reading is used.
+PROFILE_MIN = 0.6
+
+
+def profile_core(image: np.ndarray, m: dict) -> np.ndarray:
+    """The letters' fill: inside the first outline when there is one, else the ink."""
+    from comic.photoshop.sfx_style import _near, shape_of
+
+    zone = m["glyphs"] > 0
+    if not m["outlined"]:
+        return _near(image, m["ink"]) & zone
+    shape = shape_of(image, zone, m["ink"], m["edge"], True)
+    outline = _near(image, m["edge"]) & ~_near(image, m["ink"])
+    core = shape & ~outline
+    return core if core.sum() >= 0.3 * max(1, int((_near(image, m["ink"]) & zone).sum())) \
+        else _near(image, m["ink"]) & zone
+
+
+def read_profile(image: np.ndarray, m: dict):
+    """The full effect stack of a measured SFX (``sfx_profile.read``), or None
+    when too little lettering was found. The letter finder's outline colour
+    goes with it, so an outline the colour of the page is kept."""
+    from comic.photoshop import sfx_profile
+
+    core = profile_core(image, m)
+    if core.sum() < 30:
+        return None
+    return sfx_profile.read(image, core, outline=m["edge"] if m["outlined"] else None)
+
+
+def profile_fx(prof) -> dict:
+    """A ``sfx_profile.Profile`` as the build script's ``fx`` block (page px, RGB)."""
+    fill = prof.fill
+    out: dict = {
+        "fill": {"kind": fill.kind, "colour": list(fill.colour),
+                 "colour2": list(fill.colour2) if fill.colour2 else None, "angle": fill.angle},
+        "strokes": [[list(s.colour), max(1.0, float(s.width))] for s in prof.strokes],
+        "glow": None, "shadow": None, "confidence": prof.confidence,
+    }
+    if prof.glow is not None:
+        g = prof.glow
+        out["glow"] = {"colour": list(g.colour), "colour2": list(g.colour2) if g.colour2 else None,
+                       "angle": g.angle, "size": float(g.size), "spread": float(g.spread)}
+    if prof.shadow is not None:
+        s = prof.shadow
+        out["shadow"] = {"colour": list(s.colour), "dx": float(s.dx), "dy": float(s.dy)}
+    return out
 
 
 def _style_fields(image: np.ndarray, m: dict) -> dict:
-    """The original's second stroke, glow and drop shadow, as SfxLayer fields."""
+    """The original's look, as SfxLayer fields.
+
+    The full effect stack (``sfx_profile``) when its redraw matches the page
+    well enough; otherwise the older single-ring reading (``sfx_style``).
+    """
     from comic.photoshop.sfx_style import effects
+
+    prof = read_profile(image, m)
+    if prof is not None:
+        if prof.confidence >= PROFILE_MIN:
+            out = {"fx": profile_fx(prof)}
+            if prof.fill.kind == "texture":
+                out["_textured"] = True
+            return out
 
     fx = effects(image, m["glyphs"] > 0, m["ink"], m["edge"], m["outlined"])
     out: dict = {}
@@ -535,10 +636,29 @@ def _letter_colours(
         dist = cv2.distanceTransform(mask, cv2.DIST_L2, 3)[mask > 0]
         return (float(np.percentile(dist, 90)), float(dist.mean()))
 
+    # Since 2026-11-19 the first test is *what each colour meets*: an outline
+    # lies between the ink and the art, so its edge meets the background (any
+    # third colour); the ink meets mostly the outline. Measured on the SFX
+    # bench (scripts/sfx_bench.py, 36 SFX over four series): 31 right, where
+    # thickness alone got 23 -- black letters whose white outline is drawn
+    # wider than their strokes (GRIN, CREAK, 嘘) all read as white letters.
+    # A colour with only a few pixels inside the lettering is a counter (the
+    # hole of an O), not a fill. Thickness breaks a tie.
+    others = zone & (label_map != dark) & (label_map != light)
+
+    def contact(mask: np.ndarray) -> float:
+        ring = (dilate(mask.astype(np.uint8), 2) > 0) & ~mask & zone
+        return float((ring & others).sum() / max(int(ring.sum()), 1))
+
+    n_dark, n_light = int(in_dark.sum()), int(in_light.sum())
     if ink_rule == "dark":
         ink, edge = dark, light
     elif ink_rule == "light":
         ink, edge = light, dark
+    elif min(n_dark, n_light) < COUNTER_SHARE * max(n_dark, n_light):
+        ink, edge = (dark, light) if n_dark >= n_light else (light, dark)
+    elif abs(contact(in_dark) - contact(in_light)) > CONTACT_MARGIN:
+        ink, edge = (dark, light) if contact(in_dark) < contact(in_light) else (light, dark)
     else:
         ink, edge = (dark, light) if thickness(dark) >= thickness(light) else (light, dark)
     in_ink = in_dark if ink == dark else in_light
@@ -787,10 +907,14 @@ def sfx_layers(
     note_font: str | None = None,
     note_font_file: str | None = None,
     occupied: np.ndarray | None = None,
+    sounds: dict[str, tuple[str, bool]] | None = None,
 ) -> tuple[list[SfxLayer], np.ndarray, np.ndarray, list[str]]:
     """Layers to set, the masks to erase (Content-Aware, LaMa), and skip notes.
 
     ``fonts`` maps a font file named by an item to its PostScript name.
+    ``sounds`` maps a sound type to (PostScript name, uppercase) -- the
+    series' ``sounds:`` (Phase 5): an item without a ``font`` is set in its
+    sound's face.
     """
     fonts = fonts or {}
     erase = np.zeros(page_mask.shape[:2], dtype=np.uint8)
@@ -854,7 +978,19 @@ def sfx_layers(
                     ink_only=item.letters == "ink", area=item.letters == "area")
         if item.outline is not None:
             m["outlined"] = item.outline
-        shown = item.text.strip() if item.keep_case else item.text.strip().upper()
+        # The face follows the sound (Phase 5): the item's own font first,
+        # then its sound's (named, or picked from the word), then the default.
+        sound_font, sound_upper = None, True
+        if sounds and not item.font and item.sound != "none":
+            from comic.photoshop.sfx_sound import pick
+
+            kind = item.sound or pick(item.text, item.keep_case)
+            if kind and kind not in sounds:
+                notes.append(f"{rid}: unknown sound {kind!r} (known: {', '.join(sorted(sounds))})")
+            elif kind:
+                sound_font, sound_upper = sounds[kind]
+        keep_case = item.keep_case or ("keep_case" not in item.model_fields_set and not sound_upper)
+        shown = item.text.strip() if keep_case else item.text.strip().upper()
         # A vertical SFX is set one letter per line now (the operator,
         # 2026-11-09), no longer erased with LaMa and left to set by hand.
         vertical = item.angle is None and abs(m["angle"]) > MAX_ANGLE
@@ -871,7 +1007,11 @@ def sfx_layers(
         style = _style_fields(image, m)
         if style.pop("_textured", False):
             notes.append(f"{rid}: textured/patterned original -- '{shown}' set plain, finish its look by hand")
-        common = dict(font=fonts.get(item.font, font), colour=item.colour or m["ink"],
+        if style.get("fx") and item.colour:
+            # The operator's colour wins over the measured fill.
+            style["fx"]["fill"] = {"kind": "flat", "colour": list(item.colour), "colour2": None, "angle": 0.0}
+        fill_colour = tuple(style["fx"]["fill"]["colour"]) if style.get("fx") else m["ink"]
+        common = dict(font=fonts.get(item.font, sound_font or font), colour=item.colour or fill_colour,
                       stroke_colour=m["edge"] if m["outlined"] else (0, 0, 0),
                       stroke_ratio=0.09 if m["outlined"] else 0.0, **style)
         if vertical:
@@ -905,17 +1045,23 @@ def sfx_layers(
             # One text layer per piece, as the original is drawn ("QU" + "ẪY").
             for k, (piece, part) in enumerate(split, 1):
                 cx, cy, w, h, ang = _footprint(piece)
+                curve = curve_fields(image, m, part, piece > 0) if item.scale == 1.0 else {}
                 layers.append(SfxLayer(
                     region_id=f"{rid}.{k}", text=part, plain=plain_letters(part), letter_height=0.0,
-                    cx=cx, cy=cy, width=w * item.scale, height=h * item.scale, angle=ang, **common,
+                    cx=cx, cy=cy, width=w * item.scale, height=h * item.scale, angle=ang,
+                    **common, **curve,
                 ))
             continue
+        # A word that bends, steps or swells follows its own curve (Phase 4);
+        # an operator's offset or scale means a placement by hand: keep it.
+        curve = curve_fields(image, m, shown) \
+            if item.scale == 1.0 and tuple(item.offset) == (0.0, 0.0) and not item.parts else {}
         layers.append(SfxLayer(
             region_id=rid, text=shown, plain=plain_letters(shown),
             letter_height=m["letter_height"] * item.scale if item.size_by == "letter" else 0.0,
             cx=m["cx"] + item.offset[0], cy=m["cy"] + item.offset[1],
             width=m["width"] * item.scale, height=m["height"] * item.scale,
-            angle=m["angle"], **common,
+            angle=m["angle"], **common, **curve,
         ))
     return layers, erase, erase_local, notes
 

@@ -1,0 +1,167 @@
+# SFX benchmark cases (scripts/sfx_bench.py). Labelled by eye, 2026-11-19.
+#
+# expect: what a letterer would recreate --
+#   fill:    [flat | gradient | texture, [r, g, b]]   the letters' own colour (gradient: its light end may differ)
+#   strokes: [[r, g, b], ...]                          outlines, inner to outer ([] = none)
+#   glow:    false | true | [r, g, b]
+#   shadow:  false | true
+#   curve:   true when the letters run along a bent baseline
+# A fact left out is not scored (unsure, or not what the case is for).
+# Colours are by eye: a read colour within dE 20 counts as right.
+#
+# The operator's rating of the sheet (2026-11-22): overall good; ~10% at 3.5/5,
+# ~10% at 4.3/5. Named faults: letters missed by the finder (DAZE, LANDING);
+# letters found but read wrong (咕噜 xg010_p017, 呜呜 xg010_p035, 啪 xg010_p042);
+# extra strokes / the burst's ray lines recoloured (唦 xg015_p003); SNATCH lacks
+# its white outer border. In the chapter workflow the Studio box + the agent's
+# transcription re-identify the letters, which covers much of the first two.
+
+# --- My Insatiable Demon ch.10: manhwa, mostly black letters + white outline
+- name: demon010_p009_r01
+  text: BLANK
+  expect: {fill: [gradient, [170, 180, 197]], strokes: [[5, 5, 8], [250, 250, 250]], glow: false, shadow: false, curve: false}
+- name: demon010_p011_r02
+  text: GRIN
+  note: black letters, white outline thicker than the strokes
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[250, 250, 250]], glow: false, shadow: false, curve: false}
+- name: demon010_p013_r03
+  text: BLURRY
+  expect: {fill: [gradient, [250, 205, 240]], strokes: [[10, 5, 10], [250, 250, 250]], glow: false, shadow: false, curve: false}
+- name: demon010_p017_r01
+  text: BLUSH
+  expect: {fill: [gradient, [249, 175, 202]], strokes: [[10, 5, 8], [250, 250, 250]], glow: false, shadow: false, curve: false}
+- name: demon010_p028_r01
+  text: CREAK
+  note: black letters with white outline over a panel border
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[250, 250, 250]], glow: false, curve: false}
+- name: demon010_p028_r09
+  text: CLACK
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[250, 250, 250]], glow: false, curve: false}
+- name: demon010_p052_r02
+  text: VRR
+  note: over blue knit texture
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[250, 250, 250]], glow: false, shadow: false, curve: false}
+
+# --- Destined to Meet on the Trends: thin hand lettering, coloured words without an outline
+- name: destined050_p014_r05
+  text: BASHFUL
+  expect: {fill: [flat, [10, 10, 10]], strokes: [[250, 250, 250]], glow: false, shadow: false}
+- name: destined050_p020_r04
+  text: BLOOP BLOOP
+  note: orange letters, no outline (the known gap)
+  expect: {fill: [flat, [228, 135, 110]], strokes: [], glow: false, shadow: false, curve: false}
+- name: destined050_p024_r02
+  text: STARTLED!
+  note: pink letters, no outline (the known gap)
+  expect: {fill: [flat, [200, 70, 110]], strokes: [], glow: false, shadow: false, curve: false}
+- name: destined070_p011_r02
+  text: SWIPE
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[250, 250, 250]], glow: false, curve: false}
+- name: destined070_p017_r03
+  text: ANGRY~
+  note: blue word on an arc, white outline over the shirt
+  expect: {fill: [flat, [75, 135, 220]], strokes: [[250, 250, 250]], glow: false, curve: true}
+- name: destined070_p018_r04
+  text: RELIEVED
+  expect: {fill: [flat, [75, 130, 220]], strokes: [[250, 250, 250]], glow: false, shadow: false, curve: false}
+- name: destined070_p025_r08
+  text: PINCH
+  expect: {fill: [flat, [230, 85, 110]], strokes: [[250, 250, 250]], glow: false, shadow: false, curve: false}
+- name: destined070_p028_r06
+  text: MHM!
+  note: on a dark coat
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[250, 250, 250]], glow: false, shadow: false, curve: false}
+
+# --- the operator's three examples (2026-11-18), cores picked by ink colour
+- name: example_glow
+  text: 生遠
+  expect: {fill: [flat, [250, 250, 250]], strokes: [], glow: true, shadow: false, curve: false}
+- name: example_pu_brush
+  text: 噗
+  expect: {fill: [flat, [46, 79, 140]], strokes: [[250, 250, 250]], glow: false, shadow: false, curve: false}
+- name: example_ribbon
+  text: 嗄啊啊
+  note: black letters on a purple ribbon that bends; the ribbon is art, not a stroke
+  expect: {fill: [flat, [32, 32, 34]], strokes: [], glow: false, curve: true}
+
+# --- Kimigazer: black-and-white manga
+- name: kimigazer001_p004_r09
+  text: SNATCH
+  note: grey letters, black outline, then a white outer border (the operator, 2026-11-22)
+  expect: {fill: [flat, [150, 150, 150]], strokes: [[10, 10, 10], [250, 250, 250]], glow: false, shadow: false, curve: false}
+- name: kimigazer001_p021_r01
+  text: DAZE
+  note: hatched letters, black outline
+  expect: {fill: [texture], strokes: [[10, 10, 10]], glow: false, shadow: false, curve: false}
+- name: kimigazer003_p015_r10
+  text: BOING!
+  note: a zigzag column of outlined letters
+  expect: {fill: [flat, [250, 250, 250]], strokes: [[10, 10, 10]], glow: false, curve: false}
+- name: kimigazer003_p016_r04
+  text: BOING
+  expect: {fill: [flat, [180, 180, 180]], strokes: [[70, 70, 70]], glow: false, shadow: false, curve: false}
+- name: kimigazer003_p019_r16
+  text: LANDING
+  expect: {fill: [flat, [13, 13, 13]], strokes: [], glow: false, shadow: false, curve: true}
+- name: kimigazer003_p024_r09
+  text: WHOOSH
+  expect: {fill: [flat, [13, 13, 13]], strokes: [], glow: false, shadow: false, curve: true}
+- name: kimigazer003_p030_r03
+  text: PITTER PATTER
+  note: two straight lines, not a curve
+  expect: {fill: [flat, [11, 11, 11]], strokes: [], glow: false, shadow: false, curve: false}
+
+# --- Xiao Gou Diu Le Hun: manhua, coloured letters, double outlines, glows
+- name: xg005_p011_r06
+  text: 啪
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[245, 245, 245]], glow: false, shadow: false, curve: false}
+- name: xg005_p023_r04
+  text: 沉——醉
+  expect: {fill: [flat, [230, 100, 150]], strokes: [[250, 250, 250]], glow: false, shadow: false, curve: false}
+- name: xg005_p023_r06
+  text: 咚咚...
+  note: dark textured letters with a white outline inside a lavender bubble
+  expect: {fill: [texture], strokes: [[250, 250, 250]], glow: false, curve: false}
+- name: xg010_p011_r04
+  text: 鲤鱼
+  expect: {fill: [flat, [45, 85, 160]], strokes: [[240, 224, 50]], glow: false, shadow: false, curve: false}
+- name: xg010_p011_r05
+  text: 打挺
+  expect: {fill: [flat, [45, 85, 160]], strokes: [[240, 224, 50]], glow: false, shadow: false, curve: false}
+- name: xg010_p017_r01
+  text: 咕噜
+  note: black letters with white outline inside a green dotted bubble
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[250, 250, 250]], glow: false, curve: false}
+- name: xg010_p022_r05
+  text: 嫌弃
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[245, 245, 246]], glow: false, shadow: false, curve: false}
+- name: xg010_p035_r01
+  text: 呜呜呜？！
+  expect: {fill: [flat, [45, 80, 160]], strokes: [[250, 250, 250]], glow: false, curve: false}
+- name: xg010_p042_r05
+  text: 啪
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[245, 245, 245]], glow: false, shadow: false, curve: false}
+- name: xg015_p003_r01
+  text: 唦
+  note: hollow letters -- white inside a blue outline
+  expect: {fill: [flat, [250, 250, 250]], strokes: [[60, 95, 160]], glow: false, shadow: false, curve: false}
+- name: xg015_p015_r03
+  text: 吸气
+  note: navy letters with a cyan outline over a burst
+  expect: {fill: [flat, [20, 20, 60]], strokes: [[60, 220, 200]], shadow: false, curve: false}
+- name: xg025_p020_r01
+  text: 哔叭
+  expect: {fill: [flat, [10, 10, 10]], strokes: [[247, 248, 249], [63, 110, 229]], glow: false, shadow: false, curve: false}
+- name: xg025_p020_r18
+  text: 尖叫
+  note: pale letters with a green outline, cyan burst behind
+  expect: {fill: [flat, [240, 250, 230]], strokes: [[120, 180, 40]], shadow: false, curve: false}
+- name: xg025_p023_r03
+  text: 嘀嘀......
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[250, 250, 250]], glow: false, shadow: false, curve: false}
+- name: xg030_p008_r03
+  text: 嘘——
+  expect: {fill: [flat, [5, 5, 5]], strokes: [[250, 250, 250]], glow: false, shadow: false, curve: false}
+- name: xg030_p062_r03
+  text: 尖叫—!!
+  expect: {fill: [flat, [10, 10, 10]], strokes: [[40, 220, 230]], shadow: false, curve: false}

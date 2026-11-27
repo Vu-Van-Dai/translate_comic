@@ -1,0 +1,20 @@
+{
+ "origin": "My Insatiable Demon ch.10 p009_r01",
+ "box": {
+  "x1": 39,
+  "y1": 72,
+  "x2": 345,
+  "y2": 256
+ },
+ "options": {
+  "ink_rule": "auto",
+  "by_colour": true,
+  "angle": null,
+  "grow": 6,
+  "whole": false,
+  "halo": 6,
+  "ink_only": false,
+  "area": false
+ },
+ "outline": null
+}

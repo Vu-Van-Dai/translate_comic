@@ -332,6 +332,7 @@ tracks:
     license: TikTok sound (operator's choice, non-monetized)
     moods:
     - trending
+    - romantic
   - id: tt_son_original_2406
     file: trending/tt_son_original_2406.mp3
     title: son original
@@ -412,6 +413,7 @@ tracks:
     - pop
     - us
     - romantic
+    - instrumental
   - id: tt_pink_clouding_6358
     file: trending/tt_pink_clouding_6358.mp3
     title: Pink Clouding
@@ -485,6 +487,7 @@ tracks:
     moods:
     - jpop
     - anime
+    - energetic
   - id: tt_track_8913
     file: trending/tt_track_8913.mp3
     title: 分かっちゃいないね -
@@ -503,6 +506,7 @@ tracks:
     moods:
     - jpop
     - anime
+    - energetic
   - id: tt_track_3009
     file: trending/tt_track_3009.mp3
     title: 東京フラッシュ
@@ -512,6 +516,7 @@ tracks:
     moods:
     - jpop
     - anime
+    - happy
   - id: tt_kho_ve_nu_cuoi_9586
     file: trending/tt_kho_ve_nu_cuoi_9586.mp3
     title: "Khó Vẽ Nụ Cười\t"
@@ -521,6 +526,8 @@ tracks:
     moods:
     - vpop
     - vietnamese
+    - melancholic
+    - emotional
   - id: tt_ep_nhat_la_em_between_us_5858
     file: trending/tt_ep_nhat_la_em_between_us_5858.mp3
     title: Đẹp Nhất Là Em(Between us)
@@ -530,6 +537,7 @@ tracks:
     moods:
     - vpop
     - vietnamese
+    - romantic
   - id: tt_moianh_2070
     file: trending/tt_moianh_2070.mp3
     title: moianh
@@ -564,8 +572,8 @@ tracks:
     source: https://www.tiktok.com/music/x-7211368401736992769
     license: TikTok sound (operator's choice, non-monetized)
     moods:
-    - pop
     - us
+    - melancholic
   - id: tt_van_vuong_chu_sau_e_em_qua_cau_remix_1300
     file: trending/tt_van_vuong_chu_sau_e_em_qua_cau_remix_1300.mp3
     title: Vấn Vương Chữ Sầu Để Em Qua Cầu (Remix)
@@ -621,6 +629,7 @@ tracks:
     moods:
     - kpop
     - energetic
+    - instrumental
   - id: tt_come_back_home_1393
     file: trending/tt_come_back_home_1393.mp3
     title: Come Back Home
@@ -657,6 +666,7 @@ tracks:
     moods:
     - kpop
     - energetic
+    - instrumental
   - id: tt_cheri_cheri_lady_special_dance_version_5825
     file: trending/tt_cheri_cheri_lady_special_dance_version_5825.mp3
     title: Cheri, Cheri Lady (Special Dance Version)
@@ -675,6 +685,7 @@ tracks:
     moods:
     - kpop
     - cute
+    - instrumental
   - id: tt_pretty_girl_0625
     file: trending/tt_pretty_girl_0625.mp3
     title: Pretty Girl
@@ -711,6 +722,7 @@ tracks:
     moods:
     - kpop
     - energetic
+    - instrumental
   - id: tt_back_in_my_mode_9387
     file: trending/tt_back_in_my_mode_9387.mp3
     title: Back In My Mode
@@ -842,6 +854,7 @@ tracks:
     moods:
     - melancholic
     - emotional
+    - instrumental
   - id: tt_linda_e_sensual_0689
     file: trending/tt_linda_e_sensual_0689.mp3
     title: Linda e Sensual
@@ -860,6 +873,7 @@ tracks:
     moods:
     - chill
     - soft
+    - instrumental
   - id: tt_suara_asli_galuh_6391
     file: trending/tt_suara_asli_galuh_6391.mp3
     title: suara asli - Galuh
@@ -905,6 +919,7 @@ tracks:
     moods:
     - energetic
     - tense
+    - instrumental
   - id: tt_noite_na_praia_2337
     file: trending/tt_noite_na_praia_2337.mp3
     title: NOITE NA PRAIA
@@ -923,6 +938,7 @@ tracks:
     moods:
     - energetic
     - tense
+    - instrumental
   - id: tt_love_story_taylors_version_5185
     file: trending/tt_love_story_taylors_version_5185.mp3
     title: Love Story (Taylor’s Version)
@@ -979,8 +995,9 @@ tracks:
     source: https://www.tiktok.com/music/x-7645168637741729808
     license: TikTok sound (operator's choice, non-monetized)
     moods:
-    - pop
     - us
+    - melancholic
+    - emotional
   - id: tt_pink_clouding_4438
     file: trending/tt_pink_clouding_4438.mp3
     title: Pink Clouding
@@ -999,6 +1016,7 @@ tracks:
     moods:
     - pop
     - us
+    - energetic
   - id: tt_love_story_6242
     file: trending/tt_love_story_6242.mp3
     title: Love Story
@@ -1064,6 +1082,8 @@ tracks:
     moods:
     - vpop
     - vietnamese
+    - emotional
+    - energetic
   - id: tt_trang_ram_hoi_su_5072
     file: trending/tt_trang_ram_hoi_su_5072.mp3
     title: Trăng Rằm Hội Sư
@@ -1082,6 +1102,7 @@ tracks:
     moods:
     - vpop
     - vietnamese
+    - energetic
   - id: tt_nhu_ngay_hom_qua_4049
     file: trending/tt_nhu_ngay_hom_qua_4049.mp3
     title: Như Ngày Hôm Qua
@@ -1091,6 +1112,7 @@ tracks:
     moods:
     - vpop
     - vietnamese
+    - romantic
   - id: tt_jelly_fish_jam_techno_mix_3265
     file: trending/tt_jelly_fish_jam_techno_mix_3265.mp3
     title: Jelly Fish Jam - Techno Mix
@@ -1101,6 +1123,7 @@ tracks:
     - vpop
     - vietnamese
     - rap
+    - instrumental
   - id: tt_love_is_gone_acoustic_1281
     file: trending/tt_love_is_gone_acoustic_1281.mp3
     title: Love Is Gone (Acoustic)
@@ -1110,6 +1133,8 @@ tracks:
     moods:
     - vpop
     - vietnamese
+    - melancholic
+    - emotional
   - id: tt_whisky_oscar_el_ruso_samuel_g_aissa_nick_6064
     file: trending/tt_whisky_oscar_el_ruso_samuel_g_aissa_nick_6064.mp3
     title: Whisky (Oscar el Ruso, Samuel G, Aissa, Nickzzy, Juseph, Samueliyo Baby)
@@ -1128,6 +1153,8 @@ tracks:
     moods:
     - vpop
     - vietnamese
+    - comedy
+    - instrumental
   - id: tt_funny_song_7666
     file: trending/tt_funny_song_7666.mp3
     title: Funny Song
@@ -1137,6 +1164,7 @@ tracks:
     moods:
     - vpop
     - vietnamese
+    - comedy
   - id: tt_secret_short_2_6913
     file: trending/tt_secret_short_2_6913.mp3
     title: 'SECRET (Short #2)'
@@ -1155,6 +1183,8 @@ tracks:
     moods:
     - vpop
     - vietnamese
+    - melancholic
+    - emotional
   - id: tt_ai_ua_em_ve_cukak_remix_1008
     file: trending/tt_ai_ua_em_ve_cukak_remix_1008.mp3
     title: Ai đưa em về (Cukak Remix)
@@ -1173,6 +1203,7 @@ tracks:
     moods:
     - vpop
     - vietnamese
+    - emotional
   - id: tt_bad_4657
     file: trending/tt_bad_4657.mp3
     title: BAD
@@ -1209,6 +1240,7 @@ tracks:
     moods:
     - kpop
     - cute
+    - instrumental
   - id: tt_lemonade_4337
     file: trending/tt_lemonade_4337.mp3
     title: LEMONADE
@@ -1326,6 +1358,7 @@ tracks:
     moods:
     - jpop
     - anime
+    - energetic
   - id: tt_track_0897
     file: trending/tt_track_0897.mp3
     title: 百花繚乱
@@ -1335,6 +1368,7 @@ tracks:
     moods:
     - jpop
     - anime
+    - happy
   - id: tt_track_1201
     file: trending/tt_track_1201.mp3
     title: 夜に駆ける
@@ -1344,6 +1378,7 @@ tracks:
     moods:
     - jpop
     - anime
+    - energetic
   - id: tt_track_8898
     file: trending/tt_track_8898.mp3
     title: たぶん
@@ -1353,6 +1388,8 @@ tracks:
     moods:
     - jpop
     - anime
+    - melancholic
+    - emotional
   - id: tt_marigold_6193
     file: trending/tt_marigold_6193.mp3
     title: Marigold
@@ -1432,8 +1469,9 @@ tracks:
     source: https://www.tiktok.com/music/x-6964415219083053058
     license: TikTok sound (operator's choice, non-monetized)
     moods:
-    - pop
     - us
+    - melancholic
+    - emotional
   - id: tt_purple_7408
     file: trending/tt_purple_7408.mp3
     title: purple
@@ -1459,8 +1497,9 @@ tracks:
     source: https://www.tiktok.com/music/x-6964415885603768321
     license: TikTok sound (operator's choice, non-monetized)
     moods:
-    - pop
     - us
+    - melancholic
+    - emotional
   - id: tt_good_luck_babe_5905
     file: trending/tt_good_luck_babe_5905.mp3
     title: Good Luck, Babe!
@@ -1511,6 +1550,7 @@ tracks:
     - cpop
     - chinese
     - trending
+    - emotional
   - id: tt_thuy_chung_remix_1873
     file: trending/tt_thuy_chung_remix_1873.mp3
     title: Thủy Chung - Remix
@@ -1521,6 +1561,7 @@ tracks:
     - cpop
     - chinese
     - trending
+    - emotional
   - id: tt_giai_ieu_tinh_yeu_love_you_3000_8433
     file: trending/tt_giai_ieu_tinh_yeu_love_you_3000_8433.mp3
     title: Giai Điệu Tình Yêu (Love You 3000)
@@ -1531,6 +1572,8 @@ tracks:
     - cpop
     - chinese
     - trending
+    - romantic
+    - instrumental
   - id: tt_16_shots_7729
     file: trending/tt_16_shots_7729.mp3
     title: 16 Shots
@@ -1561,6 +1604,7 @@ tracks:
     - trending
     - energetic
     - phonk
+    - instrumental
   - id: tt_body_on_body_1694
     file: trending/tt_body_on_body_1694.mp3
     title: Body On Body
@@ -1578,6 +1622,7 @@ tracks:
     license: TikTok sound (operator's choice, non-monetized)
     moods:
     - trending
+    - comedy
   - id: tt_0_30_theta_6hz_binaural_beats_1904
     file: trending/tt_0_30_theta_6hz_binaural_beats_1904.mp3
     title: 0.30 & Theta 6hz (Binaural Beats)
@@ -1586,6 +1631,8 @@ tracks:
     license: TikTok sound (operator's choice, non-monetized)
     moods:
     - trending
+    - chill
+    - instrumental
   - id: tt_a_comical_comedy_orchestra_1610450_9841
     file: trending/tt_a_comical_comedy_orchestra_1610450_9841.mp3
     title: A comical comedy orchestra(1610450)
@@ -1595,6 +1642,7 @@ tracks:
     moods:
     - trending
     - upbeat
+    - instrumental
   - id: tt_il_ballo_della_sora_assunta_1202
     file: trending/tt_il_ballo_della_sora_assunta_1202.mp3
     title: IL Ballo Della Sora Assunta
@@ -1633,6 +1681,7 @@ tracks:
     - halloween
     - spooky
     - trending
+    - instrumental
   - id: tt_this_is_halloween_9520
     file: trending/tt_this_is_halloween_9520.mp3
     title: This Is Halloween
@@ -1653,6 +1702,7 @@ tracks:
     - halloween
     - spooky
     - trending
+    - instrumental
   - id: tt_spooky_scary_skeletons_house_vip_remix_9009
     file: trending/tt_spooky_scary_skeletons_house_vip_remix_9009.mp3
     title: Spooky, Scary Skeletons (House VIP Remix)
@@ -1709,6 +1759,7 @@ tracks:
     moods:
     - halloween
     - spooky
+    - instrumental
   - id: tt_spooky_7712
     file: trending/tt_spooky_7712.mp3
     title: SPOOKY
@@ -1719,6 +1770,7 @@ tracks:
     - halloween
     - spooky
     - tense
+    - instrumental
   - id: tt_spooky_quiet_scary_atmosphere_piano_song_0738
     file: trending/tt_spooky_quiet_scary_atmosphere_piano_song_0738.mp3
     title: Spooky, quiet, scary atmosphere piano songs
@@ -1729,6 +1781,7 @@ tracks:
     - halloween
     - spooky
     - tense
+    - instrumental
   - id: tt_spooky_2_9713
     file: trending/tt_spooky_2_9713.mp3
     title: SPOOKY 2
@@ -1739,6 +1792,7 @@ tracks:
     - halloween
     - spooky
     - tense
+    - instrumental
   - id: tt_the_screaming_walls_3376
     file: trending/tt_the_screaming_walls_3376.mp3
     title: The Screaming Walls
@@ -1749,6 +1803,7 @@ tracks:
     - halloween
     - spooky
     - tense
+    - instrumental
   - id: tt_nguoi_au_tien_4881
     file: trending/tt_nguoi_au_tien_4881.mp3
     title: NGƯỜI ĐẦU TIÊN
@@ -1768,6 +1823,7 @@ tracks:
     moods:
     - trending
     - soft
+    - instrumental
   - id: tt_bankai_0594
     file: trending/tt_bankai_0594.mp3
     title: BANKAI
@@ -1778,6 +1834,7 @@ tracks:
     - trending
     - energetic
     - anime
+    - instrumental
   - id: tt_nhac_hoa_tam_trang_ng_thanh_quan_6728
     file: trending/tt_nhac_hoa_tam_trang_ng_thanh_quan_6728.mp3
     title: Nhạc Hoa Tâm Trạng (Ng. Thanh Quân 🅥)
@@ -1798,6 +1855,7 @@ tracks:
     - cpop
     - chinese
     - emotional
+    - instrumental
   - id: tt_nhac_hoa_tam_trang_ng_thanh_quan_4120
     file: trending/tt_nhac_hoa_tam_trang_ng_thanh_quan_4120.mp3
     title: Nhạc Hoa Tâm Trạng (Ng. Thanh Quân 🅥)
@@ -1827,6 +1885,7 @@ tracks:
     moods:
     - trending
     - energetic
+    - instrumental
   - id: tt_nhac_trung_douyin_remix_hvt_208_8360
     file: trending/tt_nhac_trung_douyin_remix_hvt_208_8360.mp3
     title: Nhạc Trung Douyin Remix (HvT.208_)

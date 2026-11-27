@@ -1,0 +1,20 @@
+{
+ "origin": "Destined to Meet on the Trends ch.70 p025_r08",
+ "box": {
+  "x1": 72,
+  "y1": 72,
+  "x2": 367,
+  "y2": 268
+ },
+ "options": {
+  "ink_rule": "auto",
+  "by_colour": true,
+  "angle": null,
+  "grow": 6,
+  "whole": false,
+  "halo": 6,
+  "ink_only": false,
+  "area": false
+ },
+ "outline": null
+}

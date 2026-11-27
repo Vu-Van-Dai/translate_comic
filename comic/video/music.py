@@ -90,6 +90,85 @@ def analyse(track: Track) -> dict:
     return out
 
 
+#: Bump when ``structure`` changes, so cached results are recomputed.
+STRUCTURE_VERSION = 1
+#: About one section per this many seconds of track (verse, chorus, drop ...).
+SECTION_SECONDS = 18.0
+
+
+def _decode(track: Track):
+    import numpy as np
+
+    raw = subprocess.run([ffmpeg(), "-v", "error", "-i", str(track.path), "-ac", "1", "-ar", "22050",
+                          "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).copy(), 22050
+
+
+def structure(track: Track) -> dict:
+    """The track's shape for editing (cached with ``analyse``, 2026-11-23).
+
+    - ``bars``: bar starts (every 4th beat, phased on the beat that hits
+      hardest on average -- the downbeat);
+    - ``beat_strength``: onset strength at each beat, 0..1 (a cut or a punch
+      lands best on a strong one);
+    - ``sections``: [start, end, energy 0..1] -- the track cut into parts of
+      similar timbre and harmony (``librosa.segment.agglomerative`` on
+      beat-synchronous MFCC + chroma), each boundary moved to the nearest bar.
+      Edits cut faster where the energy is high and hold where it is low, and
+      mark a section change with a stronger transition.
+    """
+    info = analyse(track)
+    got = info.get("structure")
+    if got and got.get("v") == STRUCTURE_VERSION:
+        return got
+    import librosa
+    import numpy as np
+
+    y, sr = _decode(track)
+    beats_t = np.array(info.get("beats") or [], float)
+    out = {"v": STRUCTURE_VERSION, "bars": [], "beat_strength": [], "sections": []}
+    if len(beats_t) >= 8:
+        onset = librosa.onset.onset_strength(y=y, sr=sr)
+        frames = np.clip(librosa.time_to_frames(beats_t, sr=sr), 0, len(onset) - 1)
+        st = onset[frames]
+        st = st / (np.percentile(st, 95) + 1e-9)
+        phase = int(np.argmax([st[p::4].mean() for p in range(4)]))
+        out["bars"] = [round(float(t), 3) for t in beats_t[phase::4]]
+        out["beat_strength"] = [round(float(min(1.0, v)), 3) for v in st]
+        # Sections over beat-synchronous features.
+        mfcc = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=13)
+        chroma = librosa.feature.chroma_cqt(y=y, sr=sr)
+        feats = np.vstack([librosa.util.normalize(mfcc, axis=1), chroma])
+        sync = librosa.util.sync(feats, frames)
+        dur = float(info["duration"])
+        k = int(max(2, min(len(beats_t) // 8, round(dur / SECTION_SECONDS))))
+        bounds = librosa.segment.agglomerative(sync, k)
+        starts = sorted({0.0} | {float(beats_t[min(b, len(beats_t) - 1)]) for b in bounds if b > 0})
+        bars = np.array(out["bars"]) if out["bars"] else beats_t
+        starts = sorted({0.0} | {float(bars[np.argmin(np.abs(bars - s))]) for s in starts[1:]})
+        rms = librosa.feature.rms(y=y)[0]
+        rt = librosa.frames_to_time(np.arange(len(rms)), sr=sr)
+        lo, hi = np.percentile(rms, 10), np.percentile(rms, 95)
+        ends = starts[1:] + [dur]
+        for a, b in zip(starts, ends):
+            if b - a < 1.0:
+                continue
+            e = float(np.mean(rms[(rt >= a) & (rt < b)])) if ((rt >= a) & (rt < b)).any() else 0.0
+            out["sections"].append([round(a, 3), round(b, 3), round(float(np.clip((e - lo) / (hi - lo + 1e-9), 0, 1)), 3)])
+    info["structure"] = out
+    cache = music_dir() / ".analysis" / f"{track.id}.json"
+    cache.write_text(json.dumps(info), encoding="utf-8")
+    return out
+
+
+def section_at(sections: list, t: float) -> tuple[int, float]:
+    """(section index, its energy) at track time ``t``; (0, 0.5) when unknown."""
+    for i, (a, b, e) in enumerate(sections):
+        if a <= t < b:
+            return i, e
+    return (len(sections) - 1, sections[-1][2]) if sections else (0, 0.5)
+
+
 def snap_cuts(durations: list[float], beats: list[float], start: float, tolerance: float = 0.25) -> list[float]:
     """Shot lengths moved so each cut lands on a beat of the track.
 
